@@ -1445,6 +1445,42 @@ footer.foot .disc b{color:var(--ink)}
 .rev-box .src{margin:0}
 .rev-box .link-btn{justify-self:start}
 .nt-ticks span:first-child{transform:none}.nt-ticks span:last-child{transform:translateX(-100%)}
+
+/* 영전강·원어민 */
+.g-staff{--gc:var(--sch);--gs:var(--sch-soft)}
+.who-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:2px}
+.who-pick .wp-on,.who-pick button{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:600}
+.who-pick .wp-on{background:var(--ink);color:var(--bg)}
+.who-pick button{border:1px solid var(--line);background:var(--surface);color:var(--ink-2)}
+.who-pick button:hover{border-color:var(--accent);color:var(--accent)}
+.stf-warn{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;background:var(--warn-soft);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.6;color:var(--ink-2)}
+.stf-warn b{color:var(--ink)}
+.stf-warn.bad{background:var(--bad-soft)}
+.stf-tabs{display:grid!important;grid-template-columns:1fr 1fr}
+.stf-tabs button{min-height:44px!important;font-size:15px!important}
+.stf-pane{display:grid;gap:28px}
+.stf-basis{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--ink-2);margin:0}
+.mb.stf-no{background:var(--bad-soft);color:var(--bad)}
+.stf-neis{display:grid;gap:8px;background:var(--bg);border-radius:10px;padding:12px 14px}
+.stf-neis dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.stf-neis dt{font-size:13px;font-weight:700;color:var(--ink-3)}
+.stf-neis dd{margin:0;font-weight:700;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stf-ctl{border-top:0!important;padding-top:0!important}
+.stf-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.stf-steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;gap:2px 10px}
+.stf-steps li::before{content:counter(s);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13.5px}
+.stf-steps b{font-size:15px}
+.stf-steps small{font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.stf-seg{display:flex!important;flex-wrap:wrap}
+.stf-seg button{flex:1 1 auto}
+.stf-foot{margin:0}
+#v-staff .panel>.sec-h+.hint{margin-top:-8px}
+#v-staff .blk-verdict{flex-direction:column;gap:2px}
+.yk-s{display:block;font-size:13px;color:var(--ink-3)}
+#v-staff .nt-chk label{flex-wrap:wrap}
+#yl-rate{display:inline-flex}
+#v-staff .blk-verdict b{white-space:normal}
+@media (max-width:480px){ .stf-seg{display:grid!important;grid-template-columns:1fr} }
 </style>
 
 <header class="top">
@@ -1491,6 +1527,12 @@ footer.foot .disc b{color:var(--ink)}
       <button data-hot="수학여행 밤">수학여행 밤</button>
     </div>
     <button class="news" data-go="calc" data-sec="rev"><span class="news-k">10.1 개정</span><span class="news-t">초과근무 1일 상한 폐지 · 부정수령 제재와 근무확인 강화</span><i aria-hidden="true">›</i></button>
+    <div class="who-pick" role="group" aria-label="누구의 복무인가요?">
+      <span class="hot-k">누구의 복무인가요?</span>
+      <span class="wp-on" aria-current="true">교원</span>
+      <button data-go="staff" data-sec="ycs">영어회화전문강사</button>
+      <button data-go="staff" data-sec="neat">원어민 보조교사</button>
+    </div>
   </div>
   <button class="resume" id="resume" hidden><span>보던 화면 이어 보기</span><b></b><i aria-hidden="true">›</i></button>
 
@@ -2095,6 +2137,8 @@ footer.foot .disc b{color:var(--ink)}
     <p class="src">근거: 교원인사과-8180(2017.7.25.), 2018 유·초등 교육공무원 인사업무 처리 지침 375쪽, 제작자 정리 방학 중 복무 신청 안내</p>
   </div>
 
+  <div class="stf-warn" role="note"><span class="tf-m t" aria-hidden="true">!</span><span><b>영어회화전문강사·원어민 보조교사는 41조 연수가 아닙니다.</b> 영전강은 계약서에 적은 「근무지 외 연수」, 원어민은 휴가 외에는 정상 근무입니다. <button class="link-btn inl" data-go="staff">영전강·원어민 복무 보기 ›</button></span></div>
+
   <details class="panel fold"><summary class="fold-s"><span class="fh">방학·휴업일 복무</span><span class="fg">휴업일·재량휴업일도 근무일 · 41조는 근무·출장과 겹치면 안 됨</span></summary>
     
     <div class="calc-rows stack">
@@ -2258,6 +2302,217 @@ footer.foot .disc b{color:var(--ink)}
   </div>
 </section>
 
+<!-- STAFF : 영어회화전문강사 · 원어민 영어보조교사 -->
+<section class="view" id="v-staff" hidden>
+  <div class="ph">
+    <div class="eyebrow">함께 일하는 강사</div>
+    <h1>영전강·원어민 복무</h1>
+    <p>영어회화전문강사와 원어민 영어보조교사는 교육공무원이 아니라 계약으로 일합니다. 그래서 41조 연수, 초과근무 계산기, 정액분은 해당하지 않고 계약서와 교육청 안내를 따릅니다.</p>
+  </div>
+
+  <div class="stf-warn" role="note">
+    <span class="tf-m no" aria-hidden="true">!</span>
+    <span><b>교원 화면을 그대로 따르지 마세요.</b> 방학 중 집에서 하는 연수는 영전강은 「근무지 외 연수」, 원어민은 해당 없음입니다. 둘 다 41조 연수가 아닙니다.</span>
+  </div>
+
+  <div class="panel">
+    <div class="sec-h"><h2>한눈에 비교</h2></div>
+    <div class="cmp">
+      <div class="cc"><b class="cc-h">영어회화전문강사</b>
+        <dl><dt>방학 중 연수</dt><dd class="hl-d">근무지 외 연수 · 연 20일 기준</dd>
+        <dt>휴가</dt><dd>연가(근로기준법) 15~25일 · 쓰지 않은 연가는 보상(학교가 사용 촉진을 했으면 제외)</dd>
+        <dt>그 밖의 기간</dt><dd>정상 근무 · 활용 방법은 학교장이 정함</dd></dl></div>
+      <div class="cc"><b class="cc-h">원어민 보조교사</b>
+        <dl><dt>방학 중 연수</dt><dd class="hl-d">없음 · 휴가 외에는 정상 근무</dd>
+        <dt>휴가</dt><dd>유급휴가 계약 1회당 26일 · 남은 휴가는 보상 없음</dd>
+        <dt>캠프</dt><dd>중심·협력학교 합산 15일 이내(여름+겨울)</dd></dl></div>
+    </div>
+  </div>
+
+  <div class="stf-tabs seg" id="stf-tabs" role="tablist" aria-label="직종">
+    <button role="tab" data-st="ycs" aria-pressed="true" aria-selected="true" aria-controls="sec-ycs">영어회화전문강사</button>
+    <button role="tab" data-st="neat" aria-pressed="false" aria-selected="false" aria-controls="sec-neat">원어민 보조교사</button>
+  </div>
+
+  <!-- ===== 영어회화전문강사 ===== -->
+  <div class="stf-pane" id="sec-ycs" data-stp="ycs" role="tabpanel">
+    <p class="stf-basis"><span class="chip sch">기준</span>광주창의융합교육원 외국어교육부 · 2026학년도 여름방학 복무 안내</p>
+
+    <div class="panel">
+      <div class="sec-h"><h2>방학 중 무엇으로 올리나요?</h2></div>
+      <ul class="map">
+        <li><span class="map-s">계약서에 적은 날, 학교 밖에서 연수</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb t41">기타</b><small>사유에 「근무지 외 연수」 · 학교장 사전 허가</small></span></li>
+        <li><span class="map-s">쉬는 날</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb lv">연가</b><small>교육과정에 지장 없는 기간 · 나이스로 처리</small></span></li>
+        <li><span class="map-s">그 밖의 방학 기간</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb trip">정상 근무</b><small>영어캠프·수련활동·수업자료 제작·영어부진학생 지도·교사연수·영어 관련 업무</small></span></li>
+        <li><span class="map-s">집에서 근무</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb stf-no">재택근무 ×</b><small>특별한 사유 없이 허가하지 않음</small></span></li>
+      </ul>
+      <div class="stf-neis">
+        <span class="dg-k">나이스에 이렇게 입력</span>
+        <dl><dt>근무상황</dt><dd>기타</dd><dt>사유</dt><dd>근무지 외 연수 <button class="btn sm ghost" data-copy="근무지 외 연수">사유 복사</button></dd></dl>
+      </div>
+      <div class="map-tips">
+        <p><b>연가와 근무지 외 연수를 섞지 않습니다</b>둘은 일수 관리가 따로라 복무 처리할 때 정확히 구분해 올립니다.</p>
+        <p><b>연가 일수는 사람마다 다릅니다</b>출근율과 계속 근무한 햇수로 정해집니다. 아래 「연가는 며칠인가요?」에서 계산해 보세요. 근무지 외 연수 20일과는 별개입니다.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="sec-ycscalc">
+      <div class="sec-h"><h2>근무지 외 연수, 며칠 남았나요?</h2></div>
+      <p class="hint">연간 20일이 기준이고, 학교 상황에 따라 10% 범위(18~22일)에서 늘리거나 줄일 수 있습니다. 계약서에 적힌 기간만큼 쓸 수 있습니다.</p>
+      <div class="jg-ctl stf-ctl">
+        <div class="jg-row"><label>계약서에 적은 일수<small>연간 근무지 외 연수 기간</small></label><span class="stp"><button data-yc="cap" data-d="-1" aria-label="하루 빼기">−</button><output id="yc-cap">20</output><button data-yc="cap" data-d="1" aria-label="하루 더하기">+</button></span></div>
+        <div class="jg-row"><label>이미 쓴 날<small>올해 계약 기간에 근무지 외 연수로 처리한 날</small></label><span class="stp"><button data-yc="used" data-d="-1" aria-label="하루 빼기">−</button><output id="yc-used">0</output><button data-yc="used" data-d="1" aria-label="하루 더하기">+</button></span></div>
+        <div class="jg-row"><label>이번에 올릴 날<small>이번 방학에 새로 신청할 날</small></label><span class="stp"><button data-yc="now" data-d="-1" aria-label="하루 빼기">−</button><output id="yc-now">0</output><button data-yc="now" data-d="1" aria-label="하루 더하기">+</button></span></div>
+      </div>
+      <div class="blk-verdict" id="yc-verdict" aria-live="polite"></div>
+      <p class="hint">입력한 값은 저장되지 않습니다.</p>
+    </div>
+
+    <div class="panel" id="sec-ycsok">
+      <div class="sec-h"><h2>근무지 외 연수, 허가해도 되나요?</h2></div>
+      <p class="hint">업무편람이 정한 허가 기준입니다. 모두 해당해야 허가할 수 있습니다.</p>
+      <div class="nt-chk" id="yk-chk">
+        <label><input type="checkbox" data-yk>여름·겨울방학 기간이다 <small class="yk-s">학기 중에는 허가하지 않음</small></label>
+        <label><input type="checkbox" data-yk>계약 기간이 3개월 이상이다 <small class="yk-s">3개월 미만 계약자는 허가하지 않음</small></label>
+        <label><input type="checkbox" data-yk>영전강의 업무(방학 중 영어 프로그램 등)에 지장이 없다</label>
+        <label><input type="checkbox" data-yk>학교 밖에서 연수할 필요가 인정된다</label>
+        <label><input type="checkbox" data-yk>학교장의 사전 허가를 받는다</label>
+        <label><input type="checkbox" data-yk>계약서에 적은 연수 일수(연간 ○일) 안이다</label>
+      </div>
+      <div class="blk-verdict" id="yk-v" aria-live="polite"></div>
+      <p class="src">근거: 영어회화 전문강사제도 업무편람(교육부, 2018.11.) Ⅱ-4-다 방학 중 근무장소 이외에서의 연수, 임용 계약서 예시 7-1</p>
+    </div>
+
+    <div class="panel" id="sec-ycsleave">
+      <div class="sec-h"><h2>연가는 며칠인가요?</h2></div>
+      <p class="hint">영전강의 연가는 근로기준법의 연차 유급휴가입니다. 같은 학교(사용자)에서 계속 근무한 기간과 출근율로 정합니다.</p>
+      <div class="jg-ctl stf-ctl">
+        <div class="jg-row"><label>계속 근무한 햇수<small>재계약으로 이어서 근무한 기간 포함</small></label><span class="stp"><button data-yl="yrs" data-d="-1" aria-label="1년 빼기">−</button><output id="yl-yrs">1</output><button data-yl="yrs" data-d="1" aria-label="1년 더하기">+</button></span></div>
+        <div class="jg-row" id="yl-rate-row"><label>지난 1년 출근율</label><div class="seg seg-sm" id="yl-rate" role="group" aria-label="출근율"><button data-rate="hi" aria-pressed="true">80% 이상</button><button data-rate="lo" aria-pressed="false">80% 미만</button></div></div>
+        <div class="jg-row" id="yl-mon-row" hidden><label>개근한 달 수<small id="yl-mon-s">1개월 개근할 때마다 1일</small></label><span class="stp"><button data-yl="mon" data-d="-1" aria-label="한 달 빼기">−</button><output id="yl-mon">0</output><button data-yl="mon" data-d="1" aria-label="한 달 더하기">+</button></span></div>
+      </div>
+      <div class="blk-verdict" id="yl-v" aria-live="polite"></div>
+      <div class="map-tips">
+        <p><b>쓰는 시기</b>학기 중 수업이나 방학 중 교육활동에 지장이 없는 기간에 씁니다.</p>
+        <p><b>쓰지 않은 연가</b>연봉에 들어 있지 않아 따로 보상합니다. 다만 학교가 근로기준법 제61조의 사용 촉진(기간 만료 6개월 전 서면 촉구, 2개월 전 사용 시기 지정 통보)을 했는데도 쓰지 않았다면 보상할 의무가 없습니다.</p>
+        <p><b>더 유리한 규정이 있으면</b>학교회계직원 인사관리규정(취업규칙)이나 계약서가 더 유리하게 정했다면 그 기준을 따릅니다. 병가·공가·특별휴가도 같은 규정을 따릅니다.</p>
+      </div>
+      <p class="hint">이 계산은 업무편람에 실린 근로기준법 제60조 기준입니다. 편람이 2018년 자료이므로 실제 처리 전에 현행 근로기준법과 소속 교육청 규정을 확인하세요.</p>
+      <p class="src">근거: 영어회화 전문강사제도 업무편람(교육부, 2018.11.) Ⅱ-3-나 휴가, 질의응답 「방학 중 복무」, 근로기준법 제60조·제61조</p>
+    </div>
+
+    <details class="panel fold"><summary class="fold-s"><span class="fh">학교에서 챙길 것</span><span class="fg">계약서 작성 · 방학 활용 계획 · 계약 만료 시 연가 확인</span></summary>
+      <div class="calc-rows stack">
+        <div><span>계약서를 쓸 때</span><span>학교 교육과정 운영 상황을 보고 근무지 외 연수 일자를 반드시 적습니다. 업무편람 계약서 예시에는 「방학 중 근무장소 이외에서 연수허가 일수: 연간 ( )일」 칸과 재량휴업일·개교기념일 복무 여부를 적는 칸이 있습니다.</span></div>
+        <div><span>연수 기록</span><span>연수 결과는 나이스 인사기록에 기록해 관리합니다.</span></div>
+        <div><span>방학 전</span><span>방학 중 근무 형태와 활용 방법을 학교장이 정하고, 방학 중 프로그램 운영계획을 제출합니다(안내 공문 붙임1).</span></div>
+        <div><span>방학 중</span><span>근무지 외 연수와 연가가 아닌 날은 정상 근무입니다. 학교마다 복무가 달라 민원이 생기지 않도록 계약서와 복무 지침대로 관리합니다.</span></div>
+        <div><span>1년 계약이 끝날 때</span><span>중심학교는 협력학교에서의 근무 상황까지 확인해 1년 동안 쓴 연가 일수를 파악합니다.</span></div>
+      </div>
+    </details>
+
+    <p class="src">근거: 2026학년도 여름방학 중 영어회화 전문강사 복무 관련 안내(광주창의융합교육원 외국어교육부), 영어회화 전문강사제도 업무편람(교육부, 2018.11.)</p>
+  </div>
+
+  <!-- ===== 원어민 영어보조교사 ===== -->
+  <div class="stf-pane" id="sec-neat" data-stp="neat" role="tabpanel" hidden>
+    <p class="stf-basis"><span class="chip sch">기준</span>전남광주통합특별시교육청 미래시민교육과 · 2026학년도 겨울방학 운영·복무 안내</p>
+
+    <div class="panel">
+      <div class="sec-h"><h2>무엇으로 올리나요?</h2></div>
+      <ul class="map">
+        <li><span class="map-s">유급휴가</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb lv">연가 - 연가</b><small>캠프 기간은 피해서 · 방학 중 사용 원칙</small></span></li>
+        <li><span class="map-s">유급휴가로 국외여행</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb lv">연가 - 연가</b><small>비고 「공무외 국외여행(행선지)」 · 출국 15일 전 신청서</small></span></li>
+        <li><span class="map-s">공휴일만 써서 국외여행</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb t41">기타 - 기타</b><small>비고 「공무외 국외여행(행선지)」 · 출국 15일 전 신청서</small></span></li>
+        <li><span class="map-s">다른 학교 캠프에서 근무</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb trip">근무지내 출장(여비부지급)</b><small>캠프 학교가 협조 공문 → 시간표상 근무교가 처리</small></span></li>
+        <li><span class="map-s">휴가가 아닌 방학 기간</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb trip">정상 근무</b><small>정해진 날에 중심·협력학교로 출근</small></span></li>
+      </ul>
+      <div class="map-tips">
+        <p><b>같은 근무상황이 며칠 이어지면</b>유급휴가처럼 같은 근무상황이 이어지는 기간은 학교에서 한꺼번에 신청할 수 있습니다.</p>
+        <p><b>프로그램이 없는 날에도 정상 근무</b>교수법 연구, 수업 콘텐츠(녹화 영상 등) 제작, 학습교재 개발, 영어 관련 업무 등 활용 방법을 학교가 정합니다.</p>
+      </div>
+    </div>
+
+    <div class="panel" id="sec-neatcalc">
+      <div class="sec-h"><h2>유급휴가 남은 날</h2></div>
+      <p class="hint">계약 1회당 26일입니다. 쓰지 않은 휴가는 돈으로 보상하지 않으므로, 남은 일수를 보며 학교장과 원어민이 함께 정합니다.</p>
+      <div class="jg-ctl stf-ctl">
+        <div class="jg-row"><label>이미 쓴 유급휴가<small>이번 계약 기간에 쓴 날</small></label><span class="stp"><button data-nc="lvUsed" data-d="-1" aria-label="하루 빼기">−</button><output id="nc-lvUsed">0</output><button data-nc="lvUsed" data-d="1" aria-label="하루 더하기">+</button></span></div>
+        <div class="jg-row"><label>이번에 쓸 유급휴가<small>이번 방학에 신청할 날</small></label><span class="stp"><button data-nc="lvNow" data-d="-1" aria-label="하루 빼기">−</button><output id="nc-lvNow">0</output><button data-nc="lvNow" data-d="1" aria-label="하루 더하기">+</button></span></div>
+      </div>
+      <div class="blk-verdict" id="nc-lv" aria-live="polite"></div>
+
+      <div class="sec-h" id="sec-neatcamp"><h2>캠프 일수, 15일 안인가요?</h2></div>
+      <p class="hint">계약 기간 안에서 여름방학과 겨울방학, 중심학교와 협력학교 캠프를 모두 더해 15일을 넘을 수 없습니다.</p>
+      <div class="jg-ctl stf-ctl">
+        <div class="jg-row"><label>지난 방학까지 한 캠프<small>이번 계약 기간에 누적된 캠프 일수</small></label><span class="stp"><button data-nc="cpPast" data-d="-1" aria-label="하루 빼기">−</button><output id="nc-cpPast">0</output><button data-nc="cpPast" data-d="1" aria-label="하루 더하기">+</button></span></div>
+        <div class="jg-row"><label>이번 방학 중심학교 캠프</label><span class="stp"><button data-nc="cpMain" data-d="-1" aria-label="하루 빼기">−</button><output id="nc-cpMain">0</output><button data-nc="cpMain" data-d="1" aria-label="하루 더하기">+</button></span></div>
+        <div class="jg-row"><label>이번 방학 협력학교 캠프</label><span class="stp"><button data-nc="cpCoop" data-d="-1" aria-label="하루 빼기">−</button><output id="nc-cpCoop">0</output><button data-nc="cpCoop" data-d="1" aria-label="하루 더하기">+</button></span></div>
+      </div>
+      <div class="blk-verdict" id="nc-cp" aria-live="polite"></div>
+      <p class="hint">원어민에게는 캠프 운영수당을 주지 않습니다. 중심학교와 협력학교 캠프가 같은 기간에 몰리지 않게 미리 일정을 맞춥니다. 입력한 값은 저장되지 않습니다.</p>
+    </div>
+
+    <div class="panel" id="sec-neattrip">
+      <div class="sec-h"><h2>국외여행, 언제까지 신청하나요?</h2></div>
+      <div class="field"><label for="nt-dep">출국일</label><input type="date" id="nt-dep"></div>
+      <div class="blk-verdict" id="nt-due" aria-live="polite"></div>
+      <ol class="stf-steps">
+        <li><b>국외휴가(여행)신청서 작성</b><small>안내 공문의 [서식2] · 휴가 기간, 유급·특별·무급휴가 일수, 목적지, 출국·입국일</small></li>
+        <li><b>중심학교 학교장 승인</b><small>출국 최소 15일 전까지</small></li>
+        <li><b>나이스 복무 처리</b><small>아래 「비고 문구 만들기」로 근무상황과 비고 확인</small></li>
+        <li><b>공문으로 신청서 제출</b><small>사업부서(미래시민교육과)와 협력학교</small></li>
+      </ol>
+      <div class="stf-warn bad" role="note"><span class="tf-m no" aria-hidden="true">×</span><span><b>허가 없이 출국하면 무급 처리</b>되고, 이후 재계약 심사에 반영됩니다.</span></div>
+      <details class="phr panel"><summary>나이스 비고 문구 만들기</summary><div class="phr-box" id="phr-neat"></div><p class="hint">유급휴가를 쓰면 근무상황 「연가 - 연가」, 공휴일만 쓰면 「기타 - 기타」로 고른 뒤 비고란에 적고 상신합니다.</p></details>
+    </div>
+
+    <div class="panel" id="sec-neatswap">
+      <div class="sec-h"><h2>다른 학교에서 근무하는 날</h2></div>
+      <div class="seg stf-seg" id="sw-seg" role="group" aria-label="사유">
+        <button data-sw="camp" aria-pressed="true">다른 학교 캠프</button>
+        <button data-sw="school" aria-pressed="false">우리 학교 사정(공사 등)</button>
+        <button data-sw="self" aria-pressed="false">원어민 개인 사정</button>
+      </div>
+      <div id="sw-out" aria-live="polite"></div>
+      <details class="phr panel"><summary>복무관리 협조 공문 문안 만들기 [서식1]</summary><div class="phr-box" id="phr-camp"></div><p class="hint">캠프를 여는 학교(또는 근무를 요청하는 학교)가 원어민의 시간표상 근무교로 보냅니다. 받는 학교는 이 공문에 따라 해당일을 근무지내 출장(여비부지급)으로 처리합니다.</p></details>
+    </div>
+
+    <details class="panel fold"><summary class="fold-s"><span class="fh">복무 관리에서 챙길 것</span><span class="fg">정해진 근무일 출근 · 혼자 두지 않기 · 학기 중 휴가</span></summary>
+      <div class="calc-rows stack">
+        <div><span>정해진 근무일</span><span>학기와 방학 모두 중심학교·협력학교 근무일에 그 학교로 출근합니다. 방학이라도 협력학교 근무일에는 협력학교로 가도록 안내합니다.</span></div>
+        <div><span>혼자 두지 않기</span><span>방학 중 근무일에 원어민 혼자 실에 있지 않도록 복무를 관리합니다.</span></div>
+        <div><span>재택근무</span><span>학교마다 복무가 달라 민원이 생기지 않도록, 특별한 사유 없이 재택근무를 허가하지 않습니다.</span></div>
+        <div><span>휴가와 캠프</span><span>캠프 기간을 휴가 계획보다 먼저 정하고, 휴가는 캠프 기간 밖에서 씁니다.</span></div>
+        <div><span>학기 중 유급휴가</span><span>방학 중 교육활동에 지장이 없는 기간에 쓰는 것이 원칙입니다. 학기 중에는 불가피한 사유 등 특별한 사정을 보고 학교장이 승인 여부를 정합니다.</span></div>
+        <div><span>캠프 계획</span><span>안전교육을 넣고, 원어민이 주도해 운영할 수 있습니다. 원어민이 없는 학교가 캠프 지원을 요청하면 적극 출장에 협조합니다.</span></div>
+        <div><span>자체 프로그램</span><span>캠프를 열지 않으면 원격 화상영어, 전화영어, 영어독서반, 영어글쓰기반, 기초 영어회화반, 체험활동 등을 학교 실정에 맞게 운영할 수 있습니다.</span></div>
+      </div>
+    </details>
+
+    <details class="panel fold"><summary class="fold-s"><span class="fh">중심학교가 낼 것</span><span class="fg">프로그램 운영 계획 · 방학 복무 사용 계획</span></summary>
+      <div class="calc-rows stack">
+        <div><span>방학 중 프로그램 운영 계획</span><span>중심학교(기관)가 협력학교 계획까지 모아 안내 공문 붙임2의 시트1로 작성해 교육행정데이터통합관리시스템에 파일로 냅니다.</span></div>
+        <div><span>방학 복무 사용 계획</span><span>중심학교(기관)가 협력학교 복무 사항까지 합쳐 붙임2의 시트2로 작성해 같은 방법으로 냅니다.</span></div>
+      </div>
+    </details>
+
+    <details class="panel fold" lang="en"><summary class="fold-s"><span class="fh">For NEATs · quick guide</span><span class="fg">Show this to your native English teacher</span></summary>
+      <div class="calc-rows stack">
+        <div><span>Vacation is a work period</span><span>Outside the paid leave in your contract, you work as usual. Go to your main school or co-op school on your scheduled days, even during vacation.</span></div>
+        <div><span>Paid leave</span><span>26 days per contract. Unused days are not paid out, so plan them with your principal. Leave cannot overlap with English camp.</span></div>
+        <div><span>Travelling abroad</span><span>Submit the Application Form for Travel Abroad and get your main school principal's approval at least 15 days before departure. Leaving without approval means unpaid days and affects contract renewal.</span></div>
+        <div><span>English camp</span><span>Up to 15 camp days in total per contract (summer + winter, all schools). No extra camp allowance is paid.</span></div>
+      </div>
+    </details>
+
+    <p class="src">근거: 2026학년도 겨울방학 중 원어민 영어보조교사 활용 프로그램 운영 계획 및 복무 관리 안내(전남광주통합특별시교육청 미래시민교육과), 2026학년도 하반기 원어민 영어보조교사 운영 매뉴얼 개정 안내(미래시민교육과-7255, 2026.11.17.)</p>
+  </div>
+
+  <p class="hint stf-foot">이 화면은 교육청 안내 공문을 요약한 것입니다. 계약서 내용과 소속 교육청의 최신 지침이 우선합니다. 세부 사항은 영어회화 전문강사 업무편람, 원어민 영어보조교사 운영 매뉴얼을 확인하세요.</p>
+  <button class="btn" data-casecat="영전강·원어민">영전강·원어민 사례 모아 보기 →</button>
+</section>
+
 <!-- TOOLS -->
 <section class="view" id="v-tools" hidden>
   <div class="ph">
@@ -2281,6 +2536,14 @@ footer.foot .disc b{color:var(--ink)}
   </div></div>
   <div class="tgroup g-guide"><h2 class="tg-h">안내</h2><div class="tools-g">
       <button class="tool" data-go="neis" data-tk="neis"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="7" r="2.5"/><circle cx="7" cy="21" r="2.5"/><path d="M7 9.5v9M13 7h11M13 21h11M13 14h8" /></svg></span><span class="tb"><b>나이스 신청 절차</b><small>초과근무 사전 신청부터 월말 확인까지</small></span></button>
+  </div></div>
+  <div class="tgroup g-staff"><h2 class="tg-h">영전강·원어민</h2><div class="tools-g">
+      <button class="tool" data-go="staff" data-sec="ycs"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="9" r="4"/><circle cx="20" cy="11" r="3"/><path d="M3 24c0-4 3-7 7-7s7 3 7 7M17 24c0-3 1.5-5.5 4-6 2.5.5 4 3 4 6"/></svg></span><span class="tb"><b>영전강·원어민 복무 안내</b><small>교원과 무엇이 다른지, 방학 중 무엇으로 올리는지</small></span></button>
+      <button class="tool" data-go="staff" data-sec="ycscalc"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="22" height="19" rx="3"/><path d="M3 11h22M9 3v4M19 3v4"/><path d="m9 18 3 3 7-7"/></svg></span><span class="tb"><b>영전강 근무지 외 연수 일수</b><small>계약서 일수에서 남은 날, 허가 기준 체크</small></span></button>
+      <button class="tool" data-go="staff" data-sec="ycsleave"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="22" height="19" rx="3"/><path d="M3 11h22M9 3v4M19 3v4"/><path d="M10 17h8"/></svg></span><span class="tb"><b>영전강 연가 일수</b><small>근속·출근율로 15~25일, 1년 미만은 개근 달 수</small></span></button>
+      <button class="tool" data-go="staff" data-sec="neatcalc"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="22" height="19" rx="3"/><path d="M3 11h22M9 3v4M19 3v4"/><path d="m9 18 3 3 7-7"/></svg></span><span class="tb"><b>원어민 유급휴가·캠프 일수</b><small>유급휴가 26일, 캠프 합산 15일</small></span></button>
+      <button class="tool" data-go="staff" data-sec="neattrip"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 25 6l-6 18-5-7z"/><path d="m14 17 11-11"/></svg></span><span class="tb"><b>원어민 국외여행 신청 기한</b><small>출국 15일 전 날짜, 나이스 비고 문구</small></span></button>
+      <button class="tool" data-phr="phr-camp" data-pv="staff"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l5 5v17H7z"/><path d="M17 3v5h5M11 14h7M11 18h7M11 22h4"/></svg></span><span class="tb"><b>원어민 캠프 복무관리 협조 공문</b><small>다른 학교 캠프 근무 시 보내는 공문 문안 [서식1]</small></span></button>
   </div></div>
 </section>
 
@@ -2473,6 +2736,7 @@ footer.foot .disc b{color:var(--ink)}
         <p><b>법령·판례</b> 국가공무원법, 국가공무원 복무규정(제11조 등), 공무원수당 등에 관한 규정(2026.10.1 시행 개정 반영), 교육공무원법, 대법원 판례 등은 저작권법 제7조에 따라 저작권 보호 대상이 아닙니다.</p>
         <p><b>「2026 초등 교육공무원 인사실무」·「사례 중심으로 풀어 본 2026 감사 길라잡이」(광주광역시교육청)</b> 지방자치단체가 업무상 작성해 공표한 공공저작물로, 저작권법 제24조의2에 따라 허락 없이 이용할 수 있습니다. 이 사이트는 원문을 그대로 옮기지 않고 제작자가 요약·재구성했으며, 쪽수와 함께 출처를 밝힙니다(저작권법 제37조).</p>
         <p><b>제작자 정리 복무 Q&amp;A</b> 제작자가 직접 작성한 질문에, 여러 기관의 질의회신·안내 자료를 모아 제작자의 표현으로 정리한 답변입니다. 특정 기관 자료에 근거한 답은 그 자료명을 함께 적었습니다(예: 2026 인천 체험학습 매뉴얼).</p>
+        <p><b>영어회화전문강사·원어민 영어보조교사 복무 안내 공문</b> 「2026학년도 여름방학 중 영어회화 전문강사 복무 관련 안내」(광주창의융합교육원)와 「2026학년도 겨울방학 중 원어민 영어보조교사 활용 프로그램 운영 계획 및 복무 관리 안내」(전남광주통합특별시교육청)는 교육청이 업무상 작성한 공공저작물로, 저작권법 제24조의2에 따라 허락 없이 이용할 수 있습니다. 원문을 그대로 옮기지 않고 제작자가 요약·재구성했으며, 협조 공문 문안은 안내 공문의 서식 예시를 바탕으로 만들었습니다. 「영어회화 전문강사제도 업무편람」(교육부, 2018.11.)도 같은 근거로 요약해 썼습니다.</p>
         <p><b>비영리</b> 이 사이트는 수익을 창출하지 않습니다.</p>
         <p>이 사이트의 안내는 법적 효력이 없습니다. 실제 처리는 소속 교육청 지침과 학교 기준을 따르세요.</p>
       </section>
@@ -2647,10 +2911,10 @@ window.SCHOOL={
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let GO=null; try{ GO=new URLSearchParams(location.search).get('go') }catch(e){}
+let GO=null, GQ=null; try{ const sp=new URLSearchParams(location.search); GO=sp.get('go'); GQ=sp.get('q') }catch(e){}
 
 /* ---------- 화면 전환 (해시 없이, 뒤로가기로 종료되지 않게) ---------- */
-const views=['home','line','tools','calc','neis','jeong','cases','trip','vac','work','know'];
+const views=['home','line','tools','calc','neis','jeong','cases','trip','vac','work','know','staff'];
 let cur='home';
 function show(v,sec){
   if(!views.includes(v)) v='home';
@@ -2665,7 +2929,8 @@ function show(v,sec){
   $$('[data-go]').forEach(b=>{ if(b.closest('.topnav,.tabbar')) b.setAttribute('aria-current', b.dataset.go===navKey?'page':'false');
     else if(b.closest('.subtabs')) b.setAttribute('aria-current', b.dataset.go===v?'page':'false') });
   if(v!=='home'){ try{localStorage.setItem('bokmu.view',v)}catch(e){} }
-  if(sec){const el=$('#sec-'+sec); if(el){ if(el.tagName==='DETAILS') el.open=true; setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);return}}
+  if(sec){const el=$('#sec-'+sec); if(el){ const tp=el.closest('[data-stp]'); if(tp){ staffTab(tp.dataset.stp); if(el===tp){ window.scrollTo(0,0); return } }
+    if(el.tagName==='DETAILS') el.open=true; setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);return}}
   window.scrollTo(0,0);
 }
 function go(v,sec){ if(v===cur&&!sec){window.scrollTo({top:0,behavior:'smooth'});return}
@@ -3106,13 +3371,30 @@ const QA=[
   {c:'근무시간',q:'수업이 있는 날 초빙 면접으로 자리를 비움',m:'t',a:'<strong>학교장 승인과 결·보강 계획이 먼저입니다.</strong> 수업일에는 학교 업무와 교육과정 운영에 지장이 없는 범위에서 연가를 쓸 수 있습니다. 승인 없이 학교를 떠나면 근무지 이탈로 지적될 수 있으니 사전 결재를 받고 수업을 교체해 두세요.',s:'교원휴가에 관한 예규, 2026 감사 길라잡이 54쪽 감사 사례(광주광역시교육청)'},
   {c:'방학',q:'방학 중 초빙 면접을 41조 연수로 신청',m:'x',a:'<strong>안 됩니다.</strong> 41조 연수는 연수 목적일 때만 신청할 수 있고, 면접은 개인 용무입니다. 방학 중 출근일이면 조퇴·반일연가·연가로 처리합니다.',s:'교육공무원법 제41조, 한국교육신문 방학 중 복무 Q&A'},
   {c:'기타',q:'초빙교사 지원에 면접이 꼭 있고, 몇 개 학교에 낼 수 있나요',m:'t',a:'<strong>면접은 필수가 아니고, 지원서는 1개 학교에만 냅니다.</strong> 지침은 서류 전형 외에 면접·수업 평가 등을 활용하도록 권장할 뿐이고, 전형 방법과 평가 항목은 학교운영위원회가 정합니다. 면접 여부와 날짜는 해당 학교의 공고문으로 확인합니다. 2027학년도 일정은 공고일~11.2.(월) 서류 접수, 11.27.(금)까지 후보자 선정이며 학교 사정에 따라 조정될 수 있습니다.',s:'전남광주통합특별시교육청(종전 광주 관할) 2027학년도 초등 초빙교사 임용 업무 처리 지침 유의사항·추진 일정(2026.9.7. 안내)'},
-  {c:'기타',q:'우리 학교 교사가 초빙에 지원하면서 인사기록카드 사본 날인을 요청',m:'o',a:'<strong>교감이 원본과 대조해 날인·간인합니다.</strong> 지원자가 제출하는 인사기록카드 사본 2부는 현임교 교감이 원본 대조 후 날인·간인하게 되어 있습니다. 다만 현임교 학교장이 전입을 요청한 교사는 4년 만기 동안 초빙 대상에서 제외되고, 당해 학교 근무 교사는 응모할 수 없습니다.',s:'전남광주통합특별시교육청(종전 광주 관할) 2027학년도 초등 초빙교사 임용 업무 처리 지침 세부 시행 절차 5·응모 제한'}
+  {c:'기타',q:'우리 학교 교사가 초빙에 지원하면서 인사기록카드 사본 날인을 요청',m:'o',a:'<strong>교감이 원본과 대조해 날인·간인합니다.</strong> 지원자가 제출하는 인사기록카드 사본 2부는 현임교 교감이 원본 대조 후 날인·간인하게 되어 있습니다. 다만 현임교 학교장이 전입을 요청한 교사는 4년 만기 동안 초빙 대상에서 제외되고, 당해 학교 근무 교사는 응모할 수 없습니다.',s:'전남광주통합특별시교육청(종전 광주 관할) 2027학년도 초등 초빙교사 임용 업무 처리 지침 세부 시행 절차 5·응모 제한'},
+  {c:'영전강·원어민',q:'영전강이 방학 중 집에서 연수하려고 41조 연수로 신청',m:'x',a:'<strong>41조 연수가 아닙니다.</strong> 영어회화전문강사는 교육공무원이 아니라 41조 연수 대상이 아닙니다. 계약서에 적은 기간 안에서 학교장 사전 허가를 받아 나이스 근무상황 「기타」, 사유 「근무지 외 연수」로 올립니다.',s:'2026학년도 여름방학 중 영어회화 전문강사 복무 관련 안내(광주창의융합교육원)'},
+  {c:'영전강·원어민',q:'영전강이 계약서에 적은 날보다 근무지 외 연수를 더 쓰고 싶음',m:'x',a:'<strong>계약서에 적힌 기간만큼만 씁니다.</strong> 근무지 외 연수는 방학 기간 연 20일을 기준으로 학교 상황에 따라 10% 범위에서 늘리거나 줄일 수 있고, 계약서에 명시한 기간만큼 학교장의 사전 허가를 받아 사용합니다. 그 밖의 기간은 원칙적으로 정상 근무입니다.',s:'2026학년도 여름방학 중 영어회화 전문강사 복무 관련 안내(광주창의융합교육원)'},
+  {c:'영전강·원어민',q:'영전강이 쓰지 않은 연가는 보상받나요',m:'t',a:'<strong>원칙은 보상, 사용 촉진을 했으면 보상 의무가 없습니다.</strong> 영어회화전문강사의 연가는 근로기준법의 연차 유급휴가라 쓰지 않은 연가는 보상합니다. 다만 학교가 근로기준법 제61조에 따라 서면으로 사용을 촉구하고 사용 시기를 지정해 통보했는데도 쓰지 않았다면 보상할 의무가 없습니다.',s:'2026학년도 여름방학 중 영어회화 전문강사 복무 관련 안내(광주창의융합교육원), 영어회화 전문강사제도 업무편람(교육부, 2018.11.), 근로기준법 제61조'},
+  {c:'영전강·원어민',q:'영전강 연가는 며칠인가요',m:'t',a:'<strong>출근율과 계속 근무 기간에 따라 다릅니다.</strong> 1년간 80% 이상 출근하면 15일, 1년 미만이거나 80% 미만 출근이면 1개월 개근마다 1일입니다. 3년 이상 계속 근무하면 첫 1년을 넘는 근속 2년마다 1일을 더해 최대 25일입니다. 근무지 외 연수 20일과는 별개입니다.',s:'영어회화 전문강사제도 업무편람(교육부, 2018.11.) 질의응답 방학 중 복무, 근로기준법 제60조'},
+  {c:'영전강·원어민',q:'영전강이 학기 중에 근무지 외 연수',m:'x',a:'<strong>안 됩니다.</strong> 근무지 외 연수는 여름·겨울방학 중에만 허가할 수 있습니다. 업무에 지장이 없고 학교 밖 연수가 필요하다고 인정될 때 학교장 사전 허가를 받아야 하며, 3개월 미만으로 계약한 사람에게는 허가하지 않습니다.',s:'영어회화 전문강사제도 업무편람(교육부, 2018.11.) Ⅱ-4-다'},
+  {c:'영전강·원어민',q:'방학 중 영전강·원어민에게 재택근무를 허가',m:'x',a:'<strong>특별한 사유 없이 허가하지 않습니다.</strong> 학교마다 방학 복무가 달라 민원이 생기지 않도록, 계약서와 복무 지침에 따라 미리 활용 계획을 세우고 복무를 관리합니다.',s:'2026학년도 여름방학 중 영어회화 전문강사 복무 관련 안내(광주창의융합교육원), 2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민의 남은 유급휴가를 계약 끝날 때 돈으로 받나요',m:'x',a:'<strong>보상하지 않습니다.</strong> 원어민 유급휴가는 계약 1회당 26일이고, 쓰지 않은 휴가 일수에 대한 금전 보상이 없습니다. 남은 일수를 보며 학교장과 원어민이 함께 사용 시기를 정합니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민이 영어캠프 기간에 유급휴가',m:'x',a:'<strong>안 됩니다.</strong> 휴가는 영어캠프 기간 밖에서 씁니다. 학교는 방학 중 캠프 기간을 원어민의 휴가 계획보다 먼저 정합니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민 캠프를 여름 10일, 겨울 7일 운영',m:'x',a:'<strong>15일을 넘어 안 됩니다.</strong> 계약 기간 안에서 여름·겨울방학, 중심·협력학교 캠프 일수를 모두 더해 15일을 넘을 수 없습니다. 지난 방학까지 누적된 캠프 일수부터 확인합니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 활용 프로그램 운영 계획(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민이 영어캠프를 운영하면 캠프 운영수당',m:'x',a:'<strong>지급하지 않습니다.</strong> 원어민 보조교사에게는 캠프 운영수당이 없습니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 활용 프로그램 운영 계획(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민이 다른 학교 캠프에서 근무하는 날의 나이스 처리',m:'o',a:'<strong>근무지내 출장(여비부지급)으로 처리합니다.</strong> 캠프 운영 기간에는 캠프 학교에서 근무할 수 있습니다. 캠프 학교가 복무관리 협조 공문을 보내고, 시간표상 근무교가 그 공문에 따라 나이스에 처리합니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 활용 프로그램 운영 계획(전남광주통합특별시교육청) [서식1]'},
+  {c:'영전강·원어민',q:'학교 공사로 원어민이 협력학교 대신 다른 학교에서 근무',m:'o',a:'<strong>순회학교 근무수당을 지급합니다.</strong> 학교 사정으로 근무할 수 없으면 다른 학교로 복무관리 협조 공문을 보내 그 기간 동안 그 학교에서 근무할 수 있습니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민이 개인 사정으로 정해진 협력학교 근무일에 출근하지 않음',m:'x',a:'<strong>순회학교 근무수당을 주지 않습니다.</strong> 방학 중이라도 정해진 협력학교 근무일에는 협력학교로 출근합니다. 개인 사정으로 순회학교에서 근무하지 않으면 협조 공문 서식과 안내 공문 붙임3을 활용해 공문으로 냅니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민이 출국 열흘 전에 국외여행 신청서를 냄',m:'x',a:'<strong>늦었습니다.</strong> 국외휴가(여행)신청서는 출국 최소 15일 전까지 내고 중심학교 학교장 승인을 받은 뒤 나이스에 처리합니다. 신청서는 공문으로 사업부서와 협력학교에도 냅니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민이 공휴일만 써서 해외에 다녀옴',m:'t',a:'<strong>신청서를 내고 「기타 - 기타」로 올립니다.</strong> 휴가를 쓰지 않아도 국외여행이면 출국 15일 전까지 신청서를 내고 승인받습니다. 나이스 근무상황은 「기타 - 기타」, 비고에 「공무외 국외여행(행선지)」을 적습니다. 유급휴가를 쓰면 「연가 - 연가」입니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민이 허가 없이 출국',m:'x',a:'<strong>무급 처리되고 재계약 심사에 반영됩니다.</strong> 휴가 기간에 출국하려면 학교장의 사전 허가를 받은 뒤 나이스 복무 처리를 합니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'},
+  {c:'영전강·원어민',q:'원어민이 학기 중에 유급휴가',m:'t',a:'<strong>학교장이 특별한 사정을 보고 정합니다.</strong> 유급휴가는 되도록 방학 중 교육활동에 지장이 없는 기간에 씁니다. 학기 중 사용은 불가피한 사유 등 특별한 사정을 고려해 학교장이 승인 여부를 결정합니다.',s:'2026학년도 겨울방학 중 원어민 영어보조교사 복무 관리 안내(전남광주통합특별시교육청)'}
 ];
 const qe=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const QORD=['초과근무','출장','근무시간','방학','기타'];
+const QORD=['초과근무','출장','근무시간','방학','영전강·원어민','기타'];
 const QCATS=['전체',...QORD.filter(c=>QA.some(x=>x.c===c)),...[...new Set(QA.map(x=>x.c))].filter(c=>!QORD.includes(c))];
 const VL={o:['○','된다'],x:['×','안 된다'],t:['△','조건부']};
-const QTOOL={초과근무:['calc','','초과근무 계산기'],출장:['trip','','출장 판정'],근무시간:['work','judge','지각·조퇴·외출 판정'],방학:['vac','','41조 일정 블록'],기타:['line','','결재라인']};
+const QTOOL={초과근무:['calc','','초과근무 계산기'],출장:['trip','','출장 판정'],근무시간:['work','judge','지각·조퇴·외출 판정'],방학:['vac','','41조 일정 블록'],기타:['line','','결재라인'],'영전강·원어민':['staff','','영전강·원어민 복무']};
 const isAudit=x=>/감사/.test(x.s||'');
 let qCat='전체', qMode='see', qAns='';
 const SVK='bokmu.solved';
@@ -3533,6 +3815,13 @@ const IDX=[
   ...S.approvals.map(a=>({t:a.name,k:'결재라인',s:a.name+a.cat+a.line.join('')+a.notes.map(n=>n.t).join(''),run:()=>openLine(a.name)})),
   ...QA.map((x,i)=>({t:x.q,k:'사례',s:x.q+x.a.replace(/<[^>]+>/g,''),run:()=>openCase(i)})),
   {t:'교원의 임무와 의무',k:'안내',s:'임무 의무 성실 복종 직장이탈 친절 공정 종교중립 비밀엄수 청렴 품위 정치운동 집단행위 과외교습 정치편향',run:()=>go('know')},
+  {t:'영어회화전문강사 복무 (영전강)',k:'안내',s:'영전강 영어회화전문강사 영어회화 강사 근무지 외 연수 근무지외연수 20일 연가 연가보상비 방학 재택근무 계약서',run:()=>go('staff','ycs')},
+  {t:'영전강 연가 일수 계산',k:'도구',s:'영전강 영어회화 연가 연차 15일 25일 근속 출근율 80% 개근 근로기준법 연차수당 사용촉진',run:()=>go('staff','ycsleave')},
+  {t:'영전강 근무지 외 연수 허가 기준',k:'도구',s:'영전강 영어회화 근무지 외 연수 허가 학기중 방학 3개월 사전허가',run:()=>go('staff','ycsok')},
+  {t:'원어민 영어보조교사 복무',k:'안내',s:'원어민 원어민교사 보조교사 NEAT 유급휴가 26일 캠프 15일 순회수당 협력학교 중심학교 재택근무 혼자',run:()=>go('staff','neat')},
+  {t:'원어민 국외여행 신청 기한',k:'도구',s:'원어민 국외여행 해외여행 출국 15일 전 신청서 공무외 국외여행 행선지 연가 기타 무단 출국',run:()=>go('staff','neattrip')},
+  {t:'원어민 캠프 복무관리 협조 공문',k:'도구',s:'원어민 캠프 영어캠프 다른 학교 근무지내 출장 여비부지급 협조 공문 서식1',run:()=>go('staff','neatswap')},
+  {t:'원어민 유급휴가·캠프 일수 계산',k:'도구',s:'원어민 유급휴가 26일 남은 휴가 보상 캠프 일수 15일 합산',run:()=>go('staff','neatcalc')},
   {t:'과외교습 금지와 예외',k:'안내',s:'과외 과외교습 무상 교습 봉사활동 근로청소년 장애인 읍면',run:()=>go('know')},
   {t:'방학·41조 일정 블록',k:'도구',s:'방학 41조 연수 휴업일 재량휴업일 겹침 중복 출장 근무 빈 시간 가족여행',run:()=>go('vac')},
   {t:'휴업·휴교 복무',k:'안내',s:'휴업 휴교 휴업일 공휴일 출근 재량휴업 개교기념일',run:()=>go('vac')},
@@ -3574,7 +3863,7 @@ function gSearch(){
       ? `<a class="g-it" href="${esc(it.href)}" target="_blank" rel="noopener"><span class="k">${it.k}</span><span>${esc(it.t)} ↗</span></a>`
       : `<button class="g-it" data-gi="${i}"><span class="k">${it.k}</span><span>${esc(it.t)}${it.n?`<small class="g-n">${esc(it.n)}</small>`:''}</span></button>`).join('')
     : (saveMiss($('#g-q').value), `<p class="g-none">찾는 내용이 없습니다. 이런 말로 찾아보세요.</p><div class="pick sm g-sug">${['초과근무','출장','41조','조퇴','초빙 면접','시험 공가','결재라인'].map(w=>`<button data-gs="${w}">${w}</button>`).join('')}</div>
-      <div class="g-scope"><b>이 사이트가 다루는 것</b><span>초과근무 · 출장 · 41조 연수 · 지각·조퇴·외출 · 결재라인</span>
+      <div class="g-scope"><b>이 사이트가 다루는 것</b><span>초과근무 · 출장 · 41조 연수 · 지각·조퇴·외출 · 결재라인 · 영전강·원어민</span>
       <b>다른 곳에서 찾기</b><span>${S.links&&S.links.leave?`<a href="${esc(S.links.leave)}" target="_blank" rel="noopener">연가·병가·공가·특별휴가 → 휴가 규정 도우미 ↗</a>`:''}${S.links&&S.links.gyeomjik?`<a href="${esc(S.links.gyeomjik)}" target="_blank" rel="noopener">외부강의·겸직 → 겸직 도우미 ↗</a>`:''}</span>
       <button class="link-btn" data-gmiss="1">못 찾은 말 ${missList().length}개 복사해 제작자에게 알리기</button></div>`);
   box.hidden=false;
@@ -3721,7 +4010,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-share]');
 /* 유의어 */
 function nrm(t){ return String(t).replace(/\s+/g,'').toLowerCase() }
 function qVariants(q){
-  const SYN={'야근':['초과근무'],'수학여행':['수학여행 밤'],'수련회':['수학여행 밤'],'수련활동':['수학여행 밤'],'숙박':['수학여행 밤','여비'],'점호':['수학여행 밤'],'순찰':['수학여행 밤'],'야간':['수학여행 밤'],'밤':['수학여행 밤'],'대기':['수학여행 밤'],'당직':['수학여행 밤'],'개정':['10.1 개정'],'부정':['부정 수령','부정수령'],'조력자':['부정수령'],'시간외':['초과근무'],'초근':['초과근무'],'반차':['반일연가'],'관외':['관외출장','근무지외'],'근무지외':['관외출장'],'관내':['근무지내'],'시내':['근무지내'],'출장비':['여비'],'연수':['41조','출장(연수)'],'유연':['유연근무'],'시차':['유연근무'],'늦게':['지각'],'일찍':['조퇴'],'사후':['사후결재'],'과외':['과외교습'],'겸직':['겸직'],'결재':['결재라인'],'정액':['정액분'],'무료조퇴':['정액분'],'수당':['정액분','초과근무'],'15일':['정액분'],'공문':['출장'],'허가':['출장','승인'],'용무':['개인용무','제외'],'제외':['개인용무'],'매식':['특근매식비'],'밥값':['특근매식비'],'식비':['특근매식비','여비'],'저녁':['특근매식비','공제'],'인솔':['병급','학생 인솔'],'배구':['체육대회'],'교육감배':['체육대회'],'교육장배':['체육대회'],'친선':['체육대회','동호회'],'동문':['체육대회','동호회'],'체육':['체육대회'],'대회':['체육대회','경시대회'],'답사':['사전답사'],'둘다':['병급'],'시험':['공가'],'연구사':['공가'],'장학사':['공가'],'면접':['공가'],'초빙':['초빙 면접','초빙교원'],'초빙교사':['초빙 면접'],'초빙교원':['초빙 면접'],'공모':['초빙 면접'],'내부형':['초빙 면접'],'학교옮기':['초빙 면접'],'예비군':['공가'],'민방위':['공가'],'검진':['공가'],'투표':['공가'],'헌혈':['공가'],'법원':['공가'],'장례':['특별휴가'],'결혼':['특별휴가'],'경조사':['특별휴가'],'휴가':['연가','휴가 규정 도우미'],'하루':['연가']};
+  const SYN={'영전강':['영어회화'],'영어강사':['영어회화'],'원어민':['원어민'],'neat':['원어민'],'캠프':['캠프'],'순회':['순회'],'해외':['국외여행'],'외국':['국외여행'],'야근':['초과근무'],'수학여행':['수학여행 밤'],'수련회':['수학여행 밤'],'수련활동':['수학여행 밤'],'숙박':['수학여행 밤','여비'],'점호':['수학여행 밤'],'순찰':['수학여행 밤'],'야간':['수학여행 밤'],'밤':['수학여행 밤'],'대기':['수학여행 밤'],'당직':['수학여행 밤'],'개정':['10.1 개정'],'부정':['부정 수령','부정수령'],'조력자':['부정수령'],'시간외':['초과근무'],'초근':['초과근무'],'반차':['반일연가'],'관외':['관외출장','근무지외'],'근무지외':['관외출장'],'관내':['근무지내'],'시내':['근무지내'],'출장비':['여비'],'연수':['41조','출장(연수)'],'유연':['유연근무'],'시차':['유연근무'],'늦게':['지각'],'일찍':['조퇴'],'사후':['사후결재'],'과외':['과외교습'],'겸직':['겸직'],'결재':['결재라인'],'정액':['정액분'],'무료조퇴':['정액분'],'수당':['정액분','초과근무'],'15일':['정액분'],'공문':['출장'],'허가':['출장','승인'],'용무':['개인용무','제외'],'제외':['개인용무'],'매식':['특근매식비'],'밥값':['특근매식비'],'식비':['특근매식비','여비'],'저녁':['특근매식비','공제'],'인솔':['병급','학생 인솔'],'배구':['체육대회'],'교육감배':['체육대회'],'교육장배':['체육대회'],'친선':['체육대회','동호회'],'동문':['체육대회','동호회'],'체육':['체육대회'],'대회':['체육대회','경시대회'],'답사':['사전답사'],'둘다':['병급'],'시험':['공가'],'연구사':['공가'],'장학사':['공가'],'면접':['공가'],'초빙':['초빙 면접','초빙교원'],'초빙교사':['초빙 면접'],'초빙교원':['초빙 면접'],'공모':['초빙 면접'],'내부형':['초빙 면접'],'학교옮기':['초빙 면접'],'예비군':['공가'],'민방위':['공가'],'검진':['공가'],'투표':['공가'],'헌혈':['공가'],'법원':['공가'],'장례':['특별휴가'],'결혼':['특별휴가'],'경조사':['특별휴가'],'휴가':['연가','휴가 규정 도우미'],'하루':['연가']};
   const n=nrm(q), out=[n];
   Object.entries(SYN).forEach(([k,vs])=>{ if(n.includes(nrm(k))) vs.forEach(v=>out.push(nrm(v))) });
   return [...new Set(out)];
@@ -3738,9 +4027,9 @@ window.addEventListener('scroll',atEnd,{passive:true}); window.addEventListener(
 new MutationObserver(()=>requestAnimationFrame(atEnd)).observe(document.querySelector('main'),{attributes:true,subtree:true,attributeFilter:['hidden','open']});
 
 /* 상위 화면 링크 */
-{ const PARENT={calc:['tools','도구'],neis:['tools','도구'],jeong:['tools','도구'],trip:['tools','도구'],vac:['tools','도구'],work:['tools','도구'],know:['home','홈']};
+{ const PARENT={calc:['tools','도구'],neis:['tools','도구'],jeong:['tools','도구'],trip:['tools','도구'],vac:['tools','도구'],work:['tools','도구'],know:['home','홈'],staff:['home','홈']};
   const SHI='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
-  ['line','tools','calc','neis','jeong','cases','trip','vac','work','know'].forEach(v=>{ const sec=$('#v-'+v); if(!sec) return; const p=PARENT[v];
+  ['line','tools','calc','neis','jeong','cases','trip','vac','work','know','staff'].forEach(v=>{ const sec=$('#v-'+v); if(!sec) return; const p=PARENT[v];
     const sb=`<button class="share-btn" data-share="${v}" title="이 화면 링크 복사" aria-label="이 화면 링크 복사">${SHI}<span class="lbl">링크 복사</span></button>`;
     const eb=!p&&sec.querySelector('.ph .eyebrow');
     if(eb){ eb.classList.add('has-share'); eb.innerHTML=`<span>${eb.innerHTML}</span>`+sb; return }
@@ -3757,6 +4046,7 @@ function renderTools(){
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-phr]'); if(!b) return;
   go(b.dataset.pv); setTimeout(()=>{ const box=document.getElementById(b.dataset.phr); if(!box) return;
+    const tp=box.closest('[data-stp]'); if(tp) staffTab(tp.dataset.stp);
     let d=box.closest('details'); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest('details') }
     box.closest('details').scrollIntoView({behavior:'smooth',block:'start'}) },60) });
 /* ---------- 출장: 수학여행 야간 ---------- */
@@ -3924,12 +4214,83 @@ $('#jg').addEventListener('click',e=>{ const b=e.target.closest('[data-jg]'); if
   const g=e.target.closest('[data-g]'); if(g){ jg.grade=jg.grade===+g.dataset.g?-1:+g.dataset.g; renderJG() } });
 renderJG();
 
+/* ---------- 영전강·원어민 ---------- */
+function staffTab(k){ if(k!=='ycs'&&k!=='neat') return;
+  $$('#stf-tabs [data-st]').forEach(b=>{ const on=b.dataset.st===k; b.setAttribute('aria-pressed',on); b.setAttribute('aria-selected',on) });
+  $$('#v-staff [data-stp]').forEach(p=>p.hidden=p.dataset.stp!==k);
+  try{ localStorage.setItem('bokmu.staff',k) }catch(e){} }
+$('#stf-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(b) staffTab(b.dataset.st) });
+try{ const k=localStorage.getItem('bokmu.staff'); if(k) staffTab(k) }catch(e){}
+const yc={cap:20,used:0,now:0}, nc={lvUsed:0,lvNow:0,cpPast:0,cpMain:0,cpCoop:0};
+function renderYC(){ Object.keys(yc).forEach(k=>$('#yc-'+k).textContent=yc[k]);
+  const use=yc.used+yc.now, left=yc.cap-use, V=$('#yc-verdict'), out=yc.cap<18||yc.cap>22;
+  const note=out?` 계약서 일수 ${yc.cap}일은 기준(연 20일, 10% 범위 18~22일)을 벗어납니다. 계약서를 다시 확인하세요.`:'';
+  if(left<0){ V.className='blk-verdict bad'; V.innerHTML=`<b>초과 ×</b><span>계약서 ${yc.cap}일보다 ${-left}일 많습니다. 근무지 외 연수는 계약서에 적힌 기간만큼만 쓸 수 있어, 넘는 날은 근무지 외 연수로 올릴 수 없습니다.${note}</span>` }
+  else { V.className='blk-verdict '+(out?'warn':'ok'); V.innerHTML=`<b>${left}일 남음</b><span>계약서 ${yc.cap}일 중 ${use}일을 씁니다.${yc.now?' 이번에 올리기 전에 학교장 사전 허가를 받습니다.':''}${note}</span>` } }
+function renderNC(){ Object.keys(nc).forEach(k=>$('#nc-'+k).textContent=nc[k]);
+  const lv=26-nc.lvUsed-nc.lvNow, L=$('#nc-lv');
+  if(lv<0){ L.className='blk-verdict bad'; L.innerHTML=`<b>초과 ×</b><span>유급휴가 26일보다 ${-lv}일 많습니다. 넘는 날은 유급휴가로 쓸 수 없으니 특별휴가·무급휴가 해당 여부를 운영 매뉴얼로 확인합니다.</span>` }
+  else { L.className='blk-verdict '+(lv<=3?'warn':'ok'); L.innerHTML=`<b>${lv}일 남음</b><span>26일 중 ${26-lv}일을 씁니다. 남은 휴가는 계약이 끝나도 돈으로 보상되지 않습니다.</span>` }
+  const cp=nc.cpPast+nc.cpMain+nc.cpCoop, cl=15-cp, C=$('#nc-cp');
+  if(cl<0){ C.className='blk-verdict bad'; C.innerHTML=`<b>초과 ×</b><span>캠프가 모두 ${cp}일로 15일을 ${-cl}일 넘습니다. 중심학교와 협력학교 캠프 일정을 다시 맞춥니다.</span>` }
+  else { C.className='blk-verdict '+(cl===0?'warn':'ok'); C.innerHTML=`<b>${cp}일 / 15일</b><span>${cl?`이 계약 기간에 캠프를 ${cl}일 더 열 수 있습니다.`:'15일을 다 채웠습니다. 이 계약 기간에는 캠프를 더 열 수 없습니다.'}</span>` } }
+$('#v-staff').addEventListener('click',e=>{ const b=e.target.closest('[data-yc],[data-nc]'); if(!b) return;
+  const o=b.dataset.yc?yc:nc, k=b.dataset.yc||b.dataset.nc; o[k]=Math.max(0,Math.min(60,o[k]+ +b.dataset.d)); b.dataset.yc?renderYC():renderNC() });
+function renderDue(){ const v=$('#nt-dep').value, D=$('#nt-due');
+  if(!v){ D.className='blk-verdict'; D.innerHTML='<span>출국일을 고르면 신청 기한(출국 15일 전)을 알려 드립니다.</span>'; return }
+  const [y,m,d]=v.split('-').map(Number), dep=new Date(y,m-1,d), due=new Date(y,m-1,d-15), t=new Date(); t.setHours(0,0,0,0);
+  const W='일월화수목금토', f=x=>`${x.getFullYear()!==t.getFullYear()?x.getFullYear()+'년 ':''}${x.getMonth()+1}월 ${x.getDate()}일(${W[x.getDay()]})`, left=Math.round((due-t)/864e5);
+  if(dep<t){ D.className='blk-verdict'; D.innerHTML='<span>이미 지난 날짜입니다. 출국일을 다시 고르세요.</span>' }
+  else if(left<0){ D.className='blk-verdict bad'; D.innerHTML=`<b>기한 지남 ×</b><span>신청 기한은 ${f(due)}이었습니다. 출국 최소 15일 전까지 신청서를 내고 승인받아야 하니 중심학교와 바로 협의하세요.</span>` }
+  else if(left===0){ D.className='blk-verdict warn'; D.innerHTML=`<b>오늘까지</b><span>출국 ${f(dep)} 기준 신청 기한이 오늘입니다. 신청서를 내고 중심학교 학교장 승인을 받습니다.</span>` }
+  else { D.className='blk-verdict ok'; D.innerHTML=`<b>${f(due)}까지</b><span>출국 ${f(dep)} 기준, 앞으로 ${left}일 남았습니다. 이날까지 신청서를 내고 중심학교 학교장 승인을 받습니다.</span>` } }
+$('#nt-dep').addEventListener('input',renderDue); $('#nt-dep').addEventListener('change',renderDue);
+const SW={camp:{c:'ok',m:'○',h:'근무지내 출장(여비부지급)으로 처리',b:'캠프 운영 기간에는 캠프를 여는 학교에서 근무할 수 있습니다. 캠프 학교가 복무관리 협조 공문을 보내면, 시간표상 근무교가 그 공문에 따라 해당일을 나이스에 근무지내 출장(여비부지급)으로 처리합니다.'},
+  school:{c:'ok',m:'○',h:'다른 학교 근무 가능 · 순회학교 근무수당 지급',b:'학교 공사처럼 학교 사정으로 근무할 수 없으면, 다른 학교로 복무관리 협조 공문을 보내 그 기간 동안 그 학교에서 근무할 수 있습니다.'},
+  self:{c:'no',m:'×',h:'순회학교 근무수당 미지급',b:'원어민 개인 사정으로 정해진 순회(협력)학교에서 근무하지 않으면 순회학교 근무수당을 주지 않습니다. 협조 공문 서식을 활용하고, 해당하면 안내 공문 붙임3을 작성해 공문으로 냅니다.'}};
+function swShow(k){ const x=SW[k]; $$('#sw-seg [data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw===k));
+  $('#sw-out').innerHTML=`<div class="ot-box ${x.c}"><b><i class="chip ${x.c==='ok'?'ok':'bad'}">${x.m}</i> ${x.h}</b><p>${x.b}</p></div>` }
+$('#sw-seg').addEventListener('click',e=>{ const b=e.target.closest('[data-sw]'); if(b) swShow(b.dataset.sw) });
+phraseBox('phr-neat',{fields:[{id:'dest',label:'행선지',ph:'미국 시애틀'}],make:v=>`공무외 국외여행(${v.dest})`});
+phraseBox('phr-camp',{fields:[
+  {id:'to',label:'받는 학교(시간표상 근무교)',ph:'△△초등학교장'},
+  {id:'year',label:'학년도',ph:'2026학년도'},
+  {id:'host',label:'캠프를 여는 학교',ph:'○○초'},
+  {id:'season',label:'방학',opts:['겨울방학','여름방학']},
+  {id:'period',label:'캠프 운영 기간',ph:'2027.01.05.~2027.01.09.'},
+  {id:'days',label:'일수',ph:'5'},
+  {id:'dest',label:'목적지',ph:'○○초등학교'}],
+  make:v=>`수신  ${v.to}\n제목  ${v.year} ${v.host} ${v.season} 캠프 운영으로 인한 원어민 영어보조교사 복무관리 협조 요청\n\n1. 관련: 2026학년도 하반기 원어민 영어보조교사 운영 매뉴얼\n2. ${v.year} ${v.host} ${v.season} 캠프 운영으로 인해 귀교의 원어민 영어보조교사가 다음과 같이 복무 처리할 수 있도록 협조하여 주시기 바랍니다.\n  가. 원어민 영어보조교사 캠프 운영 기간: ${v.period}\n  나. NEIS 복무 처리 방법\n    - 근무상황: 근무지내 출장(여비부지급)\n    - 기간: ${v.period}(${String(v.days).replace(/일$/,'')}일간)\n    - 목적지: ${v.dest}\n    - 사유: ${v.year} ${v.host} ${v.season} 캠프 운영.  끝.`});
+renderYC(); renderNC(); renderDue(); swShow('camp');
+function renderYK(){ const c=$$('#yk-chk [data-yk]'), n=c.filter(x=>x.checked).length, v=$('#yk-v');
+  c.forEach(x=>x.closest('label').classList.toggle('on',x.checked));
+  if(n===c.length){ v.className='blk-verdict ok'; v.innerHTML='<b>허가 가능 ○</b><span>기준을 모두 갖췄습니다. 나이스 근무상황 「기타」, 사유 「근무지 외 연수」로 올립니다.</span>' }
+  else if(!n){ v.className='blk-verdict'; v.innerHTML='<span>해당하는 것을 체크하면 허가할 수 있는지 알려 드립니다.</span>' }
+  else { v.className='blk-verdict bad'; v.innerHTML=`<b>허가 어려움</b><span>${c.length-n}가지가 빠졌습니다. 근무지 외 연수가 아니라 정상 근무나 연가로 처리합니다.</span>` } }
+$('#yk-chk').addEventListener('change',renderYK); renderYK();
+const yl={yrs:1,mon:0,rate:'hi'};
+function renderYL(){ $('#yl-yrs').textContent=yl.yrs===0?'1년 미만':yl.yrs+'년'; $('#yl-mon').textContent=yl.mon;
+  const first=yl.yrs===0, monthly=first||yl.rate==='lo', V=$('#yl-v'); if(first&&yl.mon>11){ yl.mon=11; $('#yl-mon').textContent=11 }
+  $('#yl-rate-row').hidden=first; $('#yl-mon-row').hidden=!monthly;
+  $('#yl-mon-s').textContent=first?'1개월 개근할 때마다 1일 · 첫해는 최대 11일':'1개월 개근할 때마다 1일';
+  $$('#yl-rate [data-rate]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rate===yl.rate));
+  if(monthly){ const d=first?Math.min(11,yl.mon):Math.min(12,yl.mon);
+    V.className='blk-verdict ok'; V.innerHTML=`<b>연가 ${d}일</b><span>${first?'계속 근무가 1년 미만이라':'지난 1년 출근율이 80% 미만이라'} 개근한 ${yl.mon}개월에 1일씩 생깁니다.${first?' 첫해는 최대 11일입니다.':''}</span>`; return }
+  const raw=yl.yrs>=3?Math.floor((yl.yrs-1)/2):0, add=Math.min(10,raw), d=15+add;
+  V.className='blk-verdict ok'; V.innerHTML=`<b>연가 ${d}일</b><span>기본 15일${add?` + 가산 ${add}일(첫 1년을 넘는 근속 2년마다 1일)`:''}${raw>10?' · 최대 25일까지만':''}. 근무지 외 연수 일수와는 따로 셉니다.</span>` }
+$('#sec-ycsleave').addEventListener('click',e=>{ const b=e.target.closest('[data-yl]'); if(b){ const k=b.dataset.yl; yl[k]=Math.max(0,Math.min(k==='yrs'?30:12,yl[k]+ +b.dataset.d)); renderYL(); return }
+  const r=e.target.closest('[data-rate]'); if(r){ yl.rate=r.dataset.rate; renderYL() } });
+renderYL();
+
+
 /* ---------- 시작 ---------- */
 $('#base-txt').textContent=baseText(); baseSrc();
 resetDefaults(); renderEx(); renderExTotal(); setType(false); renderChk(); renderDay(); renderNow(); blkSample('1'); renderLJ();
 lawLinks(document); filterCases();
 $('#g-res').addEventListener('click',e=>{ const b=e.target.closest('[data-gs]'); if(!b) return; e.stopPropagation(); $('#g-q').value=b.dataset.gs; gSearch() });
-if(GO){
+if(GQ&&!GO){ /* 학교 연장통 등에서 ?q=검색어 로 들어오면 통합 검색을 바로 엽니다 */
+  show('home'); const gq=$('#g-q'); gq.value=GQ; gSearch(); requestAnimationFrame(()=>gq.scrollIntoView({block:'start'}));
+} else if(GO){
   if(/^case-\d+$/.test(GO)) openCase(+GO.slice(5));
   else if(GO.startsWith('line-')) openLine(GO.slice(5));
   else if(views.includes(GO)) go(GO);
@@ -3937,7 +4298,7 @@ if(GO){
 } else {
   let last='home'; try{last=localStorage.getItem('bokmu.view')||'home'}catch(e){}
   show('home'); atEnd();
-  const NAME={line:'결재라인',tools:'도구',calc:'초과근무 계산기',neis:'나이스 신청 절차',jeong:'정액분 15일 채우기',cases:'사례',trip:'출장',vac:'방학·휴업일',work:'조퇴·외출·지각',know:'교원의 임무와 의무'};
+  const NAME={line:'결재라인',tools:'도구',calc:'초과근무 계산기',neis:'나이스 신청 절차',jeong:'정액분 15일 채우기',cases:'사례',trip:'출장',vac:'방학·휴업일',work:'조퇴·외출·지각',know:'교원의 임무와 의무',staff:'영전강·원어민 복무'};
   if(NAME[last]){ const c=$('#resume'); c.dataset.go=last; c.querySelector('b').textContent=NAME[last]; c.hidden=false }
 }
 })();
