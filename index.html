@@ -1700,6 +1700,27 @@ button.vw-s:hover{border-color:var(--accent)}
 .ov-rows{display:grid;gap:6px}
 .ov-rows div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}
 .ov-rows div>span:first-child{min-width:64px;font-size:12.5px;font-weight:800;color:var(--ink-3)}
+
+/* ── 「무엇으로 올리나요?」 표: 상황 → 처리 한 줄 카드 ── */
+.map{gap:8px}
+.map li{grid-template-columns:minmax(0,9.5em) 18px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;background:var(--bg);border:0;border-left:4px solid var(--line);border-radius:10px}
+.map li:last-child{border-bottom:0}
+.map li:has(.mb.trip){border-left-color:var(--accent)}
+.map li:has(.mb.t41){border-left-color:var(--ok)}
+.map li:has(.mb.lv){border-left-color:var(--warn)}
+.map li:has(.mb.stf-no){border-left-color:var(--bad)}
+.map-s{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4}
+.map-a{height:auto;background:none;display:grid;place-items:center}
+.map-a::after{content:"→";position:static;border:0;color:var(--ink-3);font-size:16px;line-height:1}
+.map-t{gap:4px}
+.map-t small{font-size:13px;line-height:1.5}
+.map-t small .link-btn{font-size:13px;min-height:0;padding:0}
+.map-tips{background:none;border:1px dashed var(--line);margin-top:4px}
+@media (max-width:480px){
+  .map li{grid-template-columns:1fr;gap:6px;padding:11px 12px}
+  .map-a{display:none}
+  .map-s{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+}
 </style>
 
 <header class="top">
