@@ -1598,6 +1598,108 @@ footer.foot .disc b{color:var(--ink)}
 .nt-bar i[data-k]{cursor:pointer}
 .nt-tl[data-hl] .nt-bar i{opacity:.28;transition:opacity .15s}
 .nt-tl[data-hl="w"] .nt-bar i.w,.nt-tl[data-hl="d"] .nt-bar i.d,.nt-tl[data-hl="r"] .nt-bar i.r,.nt-tl[data-hl="r"] .nt-bar i.e,.nt-tl[data-hl="d"] .nt-bar i.b{opacity:1}
+
+/* ══ 방학 복무 길잡이 ══ */
+.vt-when{padding:14px 16px;gap:8px}
+.vw-flow{display:flex;align-items:stretch;gap:4px}
+.vw-s{flex:1 1 0;min-width:0;display:grid;gap:1px;align-content:center;text-align:center;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 6px;color:var(--ink)}
+.vw-s b{font-size:14px}
+.vw-s small{font-size:11.5px;color:var(--ink-2);line-height:1.35}
+button.vw-s:hover{border-color:var(--accent)}
+.vw-s.vw-mark{flex:0 0 auto;background:none;border-style:dashed;color:var(--ink-2);padding:8px}
+.vw-s.vw-mark b{font-size:12.5px;font-weight:600}
+.vw-s.now{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.vw-s.now small{color:color-mix(in srgb,var(--surface) 85%,transparent)}
+.vw-a{flex:0 0 10px;align-self:center;height:2px;background:var(--line);position:relative}
+.vw-a::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--ink-3);border-right:0}
+.vw-now{font-size:13.5px;color:var(--ink-2)}
+.vw-now b{color:var(--accent)}
+@media (max-width:480px){ .vw-s small{display:none} .vw-s b{font-size:13px} .vw-s.vw-mark{padding:8px 4px} }
+.vl-t{display:grid;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vl-r{display:grid;grid-template-columns:96px 1fr 1fr;border-top:1px solid var(--line)}
+.vl-r:first-child{border-top:0}
+.vl-r>*{padding:10px 12px;min-width:0}
+.vl-r>*+*{border-left:1px solid var(--line)}
+.vl-h>*{background:var(--bg);font-size:13px;font-weight:800;color:var(--ink-2);padding:8px 12px}
+.vl-k{font-size:14px;font-weight:700;background:var(--bg);display:flex;align-items:center}
+.vl-c{display:grid;gap:4px;align-content:center}
+.vl-c small{font-size:12px;color:var(--ink-3)}
+.vl-c .chain{flex-wrap:nowrap}
+.vl-c .chain .st{width:30px;height:30px;font-size:11px}
+.vl-c .chain i{width:6px}
+@media (max-width:480px){ .vl-c .chain .st{width:26px;height:26px;font-size:10px} .vl-c .chain i{width:3px} }
+@media (max-width:480px){ .vl-r{grid-template-columns:62px 1fr 1fr} .vl-r>*{padding:8px} .vl-k{font-size:13px} }
+.vt-tabs{display:grid!important;grid-template-columns:repeat(3,1fr);position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:5;box-shadow:0 0 0 4px var(--bg)}
+.vt-tabs button{min-height:48px!important;font-size:14px!important;line-height:1.3;padding:4px 6px!important}
+.vt-tabs b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sunken);font-size:12px;margin-right:2px}
+.vt-tabs button[aria-pressed="true"] b{background:var(--accent);color:var(--surface)}
+@media (max-width:480px){ .vt-tabs button{font-size:12.5px!important} .vt-tabs b{display:none} }
+.vt-pane{display:grid;gap:28px}
+.vf-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:v}
+.vf-steps li{counter-increment:v;display:grid;grid-template-columns:28px 1fr;gap:2px 10px}
+.vf-steps li::before{content:counter(v);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800;font-size:13.5px}
+.vf-steps b{font-size:15px}
+.vf-steps small{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.vw-ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vw-ex>span{font-size:13px;font-weight:700;color:var(--ink-3)}
+/* 계획표 */
+.t-s41{--vc:var(--ok)} .t-work{--vc:var(--ink-3)} .t-trip{--vc:var(--accent)} .t-leave{--vc:var(--warn)}
+.vp-tool{display:grid;gap:8px}
+.vp-brush{display:flex;flex-wrap:wrap;gap:6px}
+.vp-brush button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;color:var(--ink)}
+.vp-brush button i{width:14px;height:14px;border-radius:4px;background:var(--vc)}
+.vp-brush button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.vp-quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vp-split{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);margin-left:auto}
+.vp-split input{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 8px;font-family:var(--f-num)}
+.vp-cal{display:grid;gap:4px}
+.vp-wk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.vp-hd span{font-size:12px;font-weight:700;color:var(--ink-3);text-align:center}
+.vp-c{display:grid;grid-template-rows:auto 1fr 1fr;gap:2px;border:1px solid var(--line);border-radius:8px;padding:3px;background:var(--surface);min-height:84px}
+.vp-c.out{visibility:hidden}
+.vp-c.hol{background:var(--bg);align-content:start}
+.vp-c.hol small{font-size:11px;color:var(--ink-3);text-align:center;line-height:1.3}
+.vp-d{border:0;background:none;font-size:12.5px;font-weight:700;color:var(--ink-2);padding:1px 0;font-family:var(--f-num)}
+.vp-d:hover{color:var(--accent)}
+.vp-h{border:0;border-radius:5px;background:var(--vc,var(--sunken));color:var(--surface);font-size:11.5px;font-weight:700;min-height:26px;padding:0}
+.vp-h:hover{filter:brightness(1.08)}
+.vp-h.t-work{background:var(--sunken);color:var(--ink-2)}
+.vp-out{display:grid;gap:10px;background:var(--bg);border-radius:10px;padding:14px}
+.vp-out-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.vp-out-h b{font-size:15px}
+.vp-sum{display:flex;flex-wrap:wrap;gap:6px}
+.vp-sum span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--surface);border-radius:999px;padding:3px 10px}
+.vp-sum i{width:10px;height:10px;border-radius:3px;background:var(--vc)}
+.vp-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vp-list li{display:grid;grid-template-columns:6px 1fr;gap:10px;background:var(--surface);border-radius:8px;padding:10px 12px 10px 0;overflow:hidden}
+.vp-list li::before{content:"";background:var(--vc)}
+.vp-list b{font-size:14.5px}
+.vp-list .vp-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--ink-2);margin-top:3px;align-items:center}
+.vp-list .vp-meta .chain{transform:scale(.9);transform-origin:left center}
+.vp-list .rb{display:inline-block;font-size:11.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px}
+/* 고치기 */
+.vx-q{display:flex;align-items:center;gap:8px;margin-bottom:-8px}
+.vx-q b{font-size:15px}
+.vx-n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:12px;font-weight:800}
+.vx-steps{margin:6px 0 0;padding-left:20px;display:grid;gap:4px;font-size:14.5px;line-height:1.6}
+.vx-ba{display:grid;gap:6px}
+.vx-row{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center}
+.vx-k{font-size:13px;font-weight:700;color:var(--ink-2)}
+.vx-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--sunken)}
+.vx-bar i{display:grid;place-items:center;background:var(--vc);color:var(--surface);font-style:normal;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.vx-bar i+i{border-left:2px solid var(--surface)}
+.vx-note{font-size:13px;color:var(--bad)}
+/* 국외 */
+#sec-vabroad .field input[type="time"]{margin-top:4px}
+.ov-res{display:grid;gap:10px;background:var(--bg);border-radius:10px;padding:14px}
+.ov-big{font-family:var(--f-num);font-size:18px;font-weight:800;letter-spacing:-.01em}
+.ov-days{display:flex;flex-wrap:wrap;gap:4px}
+.ov-days span{font-size:12.5px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--accent-soft);color:var(--accent)}
+.ov-days span.part{background:var(--warn-soft);color:var(--warn)}
+.ov-days span.off{background:var(--sunken);color:var(--ink-3);font-weight:600}
+.ov-rows{display:grid;gap:6px}
+.ov-rows div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px}
+.ov-rows div>span:first-child{min-width:64px;font-size:12.5px;font-weight:800;color:var(--ink-3)}
 </style>
 
 <header class="top">
@@ -2212,47 +2314,144 @@ footer.foot .disc b{color:var(--ink)}
 <section class="view" id="v-vac" hidden>
   <div class="ph">
     <div class="eyebrow">방학·휴업일</div>
-    <h1>방학 중 하루, 빈틈없이 겹침없이</h1>
-    <p>방학과 휴업일은 쉬는 날이 아니라 근무일입니다. 하루 근무시간을 근무·41조 연수·출장 등으로 빠짐없이, 서로 겹치지 않게 채웁니다.</p>
+    <h1>방학 복무, 언제 무엇을</h1>
+    <p>방학과 휴업일은 쉬는 날이 아니라 근무일입니다. 방학 전에 계획을 세워 한꺼번에 내고, 방학 중에 일정이 바뀌면 고쳐 올립니다. 하루 근무시간은 근무·41조 연수·출장 등으로 빈틈없이, 겹치지 않게 채웁니다.</p>
   </div>
 
-  <div class="panel" id="blk">
-    <div class="sec-h"><h2>하루 일정 블록</h2><span class="num" id="blk-day"></span></div>
-    <div class="blk-wrap">
-      <div class="blk-track" id="blk-track"></div>
-      <div class="tl-ticks" id="blk-ticks"></div>
+  <div class="panel vt-when" id="vt-when">
+    <div class="vw-flow" role="group" aria-label="방학 복무 시기">
+      <button class="vw-s" data-vw="pre" data-vtgo="plan"><b>학기 말</b><small>계획 세워 한꺼번에 내기</small></button>
+      <span class="vw-a" aria-hidden="true"></span>
+      <span class="vw-s vw-mark"><b>방학식</b></span>
+      <span class="vw-a" aria-hidden="true"></span>
+      <button class="vw-s" data-vw="mid" data-vtgo="fix"><b>방학 중</b><small>바뀌면 고치기·취소</small></button>
+      <span class="vw-a" aria-hidden="true"></span>
+      <span class="vw-s vw-mark"><b>개학</b></span>
     </div>
-    <div class="blk-verdict" id="blk-verdict" aria-live="polite"></div>
-    <div class="blk-list" id="blk-list"></div>
-    <div class="blk-add">
-      <span>블록 더하기</span>
-      <div class="pick" id="blk-add">
-        <button data-bt="work">+ 근무</button>
-        <button data-bt="s41">+ 41조 연수</button>
-        <button data-bt="trip">+ 출장</button>
-        <button data-bt="leave">+ 연가·외출 등</button>
+    <p class="vw-now" id="vw-now"></p>
+  </div>
+
+  <div class="panel" id="sec-vline">
+    <div class="sec-h"><h2>언제 내느냐에 따라 결재라인이 달라요</h2><span class="tag sch">학교</span></div>
+    <div class="vl-t" id="vl-t"></div>
+    <p class="hint">방학 전에 한꺼번에 낼 때 교무(부장)가 먼저 확인하는 학교가 많습니다. 결재라인은 학교마다 다르니 우리 학교 기준을 확인하세요.</p>
+  </div>
+
+  <div class="seg vt-tabs" id="vt-tabs" role="tablist" aria-label="방학 복무 단계">
+    <button role="tab" data-vt="plan" aria-pressed="true" aria-selected="true" aria-controls="sec-vplanpane"><b>①</b> 계획하고 한꺼번에 내기</button>
+    <button role="tab" data-vt="fix" aria-pressed="false" aria-selected="false" aria-controls="sec-vfixpane"><b>②</b> 바뀌면 고치기·취소</button>
+    <button role="tab" data-vt="what" aria-pressed="false" aria-selected="false" aria-controls="sec-vwhatpane"><b>③</b> 이럴 땐 무엇으로</button>
+  </div>
+
+  <div class="vt-pane" id="sec-vplanpane" data-vtp="plan" role="tabpanel">
+    <div class="panel">
+      <div class="sec-h"><h2>방학 전에 한꺼번에 내는 순서</h2></div>
+      <ol class="vf-steps">
+        <li><b>방학 계획 세우기</b><small>학교장 명령으로 출근할 날, 연수·출장, 개인 일정(연가)을 달력에 정리</small></li>
+        <li><b>나이스에 한꺼번에 상신</b><small>41조 연수는 근무상황, 출장은 개인출장관리, 같은 시간이 여러 날이면 <b>일반복</b> 체크</small></li>
+        <li><b>결재</b><small>교무(학교마다) → 교감 → 교장. 근무와 겹치는 시간이 없는지 함께 확인</small></li>
+        <li><b>방학 중에 바뀌면</b><small><button class="link-btn inl" data-vtgo="fix">② 고치기·취소</button>로</small></li>
+      </ol>
+    </div>
+
+    <div class="panel" id="sec-vplan">
+      <div class="sec-h"><h2>방학 복무 계획표</h2><span>칠하면 나이스 목록이 나와요</span></div>
+      <div class="field-row">
+        <div class="field"><label for="vp-s">방학 시작</label><input type="date" id="vp-s"></div>
+        <div class="field"><label for="vp-e">방학 끝</label><input type="date" id="vp-e"></div>
       </div>
+      <div class="vp-tool">
+        <div class="vp-brush" id="vp-brush" role="group" aria-label="칠할 복무">
+          <button data-b="s41" aria-pressed="true"><i class="t-s41"></i>41조 연수</button>
+          <button data-b="work" aria-pressed="false"><i class="t-work"></i>학교 근무</button>
+          <button data-b="trip" aria-pressed="false"><i class="t-trip"></i>출장</button>
+          <button data-b="leave" aria-pressed="false"><i class="t-leave"></i>연가(하루)</button>
+        </div>
+        <div class="vp-quick"><button class="btn sm ghost" data-vpall="s41">모두 41조로</button><button class="btn sm ghost" data-vpall="work">모두 근무로</button><span class="vp-split">오전·오후 나누는 시각 <input type="time" id="vp-split" value="13:30"></span></div>
+      </div>
+      <p class="hint">칠할 복무를 고른 뒤 칸의 <b>오전·오후</b>를 누르세요. 날짜를 누르면 하루 전체가 칠해집니다. 한 칸에는 하나만 칠해져 시간이 겹치지 않습니다.</p>
+      <div class="vp-cal" id="vp-cal"></div>
+      <div class="vp-out">
+        <div class="vp-out-h"><b>나이스에 이렇게 올리세요</b><div class="seg seg-sm" id="vp-when" role="group" aria-label="언제 올리나요"><button data-w="before" aria-pressed="true">방학 전에</button><button data-w="during" aria-pressed="false">방학 중에</button></div></div>
+        <div class="vp-sum" id="vp-sum"></div>
+        <ol class="vp-list" id="vp-list"></ol>
+        <button class="btn sm primary" id="vp-copy">목록 복사</button>
+      </div>
+      <p class="hint">공휴일은 2026~2027년 기준으로 빼 두었습니다. 같은 시간이 이어지는 날은 주말·공휴일에서 끊어 묶었습니다. 입력한 내용은 저장되지 않습니다.</p>
     </div>
-    <div class="samples">
-      <span>예시</span>
-      <button class="btn sm ghost" data-bs="1">오전 근무 + 오후 41조</button>
-      <button class="btn sm ghost" data-bs="2">종일 41조 + 오후 출장</button>
-      <button class="btn sm ghost" data-bs="3">오전 41조 + 오후 출장</button>
-      <button class="btn sm ghost" data-bs="4">오전 근무만</button>
+
+    <div class="panel" id="blk">
+      <div class="sec-h"><h2>하루 일정 블록</h2><span class="num" id="blk-day"></span></div>
+      <div class="blk-wrap">
+        <div class="blk-track" id="blk-track"></div>
+        <div class="tl-ticks" id="blk-ticks"></div>
+      </div>
+      <div class="blk-verdict" id="blk-verdict" aria-live="polite"></div>
+      <div class="blk-list" id="blk-list"></div>
+      <div class="blk-add">
+        <span>블록 더하기</span>
+        <div class="pick" id="blk-add">
+          <button data-bt="work">+ 근무</button>
+          <button data-bt="s41">+ 41조 연수</button>
+          <button data-bt="trip">+ 출장</button>
+          <button data-bt="leave">+ 연가·외출 등</button>
+        </div>
+      </div>
+      <div class="samples">
+        <span>예시</span>
+        <button class="btn sm ghost" data-bs="1">오전 근무 + 오후 41조</button>
+        <button class="btn sm ghost" data-bs="2">종일 41조 + 오후 출장</button>
+        <button class="btn sm ghost" data-bs="3">오전 41조 + 오후 출장</button>
+        <button class="btn sm ghost" data-bs="4">오전 근무만</button>
+      </div>
+      <p class="hint">41조 연수는 분 단위로 신청할 수 있습니다. 근무시간은 계산기에서 정한 우리 학교 시각을 따릅니다.</p>
     </div>
-    <p class="hint">41조 연수는 분 단위로 신청할 수 있습니다. 근무시간은 계산기에서 정한 우리 학교 시각을 따릅니다.</p>
+
+    <div class="panel" id="sec-v41write">
+      <div class="sec-h"><h2>41조 연수, 이렇게 적어요</h2></div>
+      <div class="tip-fact">
+        <div class="tf-row"><span class="tf-m ok">○</span><span><b>장소는 「자택」도, 「도서관」도 됩니다.</b> 실제로 연수하는 곳을 적고, 구체적으로 적으면 더 좋습니다.</span></div>
+        <div class="tf-row"><span class="tf-m t">△</span><span><b>사유 「독서연수」만으로도 되지만</b> 무엇을 위한 연수인지 구체적으로 적는 것이 좋습니다.</span></div>
+        <div class="tf-row"><span class="tf-m ok">○</span><span><b>시간 단위로 낼 수 있습니다.</b> 08:30~13:30 41조, 13:30~16:30 출장이나 학교 근무처럼 나눕니다. 학교 근무는 복무를 따로 올리지 않습니다.</span></div>
+      </div>
+      <div class="vw-ex"><span>사유 예시</span><button class="btn sm ghost" data-copy="상담을 위한 독서 연수">상담을 위한 독서 연수</button><button class="btn sm ghost" data-copy="2022 개정 교육과정 연수">2022 개정 교육과정 연수</button><button class="btn sm ghost" data-copy="SW교육을 위한 컴퓨터 연수">SW교육을 위한 컴퓨터 연수</button></div>
+      <p class="hint">누르면 복사됩니다. 아래 「41조 연수 계획 문구 만들기」에서 기간·장소·내용까지 한 번에 만들 수 있습니다.</p>
+    </div>
+
+    <details class="phr panel"><summary>41조 연수 계획 문구 만들기</summary><div class="phr-box" id="phr-41"></div><p class="hint">주제 예: 상담을 위한 독서 연수 · 2022 개정 교육과정 연수 · SW교육을 위한 컴퓨터 연수. 장소는 자택·도서관처럼 실제 연수하는 곳을 적습니다. 연수 목적이 아닌 가족여행·개인 용무에는 41조 연수를 신청할 수 없습니다.</p></details>
   </div>
 
-  <details class="phr panel"><summary>41조 연수 계획 문구 만들기</summary><div class="phr-box" id="phr-41"></div><p class="hint">주제 예: 상담을 위한 독서 연수 · 2022 개정 교육과정 연수 · SW교육을 위한 컴퓨터 연수. 장소는 자택·도서관처럼 실제 연수하는 곳을 적습니다. 연수 목적이 아닌 가족여행·개인 용무에는 41조 연수를 신청할 수 없습니다.</p></details>
+  <div class="vt-pane" id="sec-vfixpane" data-vtp="fix" role="tabpanel" hidden>
+    <div class="panel" id="sec-vfix">
+      <div class="sec-h"><h2>이미 낸 복무, 어떻게 고치나요?</h2></div>
+      <div class="vx-q"><span class="vx-n">1</span><b>결재가 끝났나요?</b></div>
+      <div class="seg" id="vx-1" role="group" aria-label="결재 상태"><button data-x1="done" aria-pressed="true">결재 끝남</button><button data-x1="wait" aria-pressed="false">아직 결재 전</button></div>
+      <div class="vx-q"><span class="vx-n">2</span><b>무엇이 생겼나요?</b></div>
+      <div class="pick sm" id="vx-2" role="group" aria-label="생긴 일"><button data-x2="trip" aria-pressed="true">출장 공문이 왔어요</button><button data-x2="work" aria-pressed="false">학교에 나와야 해요</button><button data-x2="change" aria-pressed="false">날짜·시간이 바뀌었어요</button><button data-x2="cancel" aria-pressed="false">일정이 없어졌어요</button></div>
+      <div id="vx-out" aria-live="polite"></div>
+      <p class="hint">나이스 화면의 버튼 이름은 버전에 따라 조금 다를 수 있습니다.</p>
+      <p class="src">근거: 교원인사과-8180(2017.7.25.) 방학 중 교육공무원법 41조 연수 신청 관련 안내, 2018 유·초등 교육공무원 인사업무 처리 지침 375쪽</p>
+    </div>
+    <div class="panel">
+      <div class="sec-h"><h2>기결취소 전과 후</h2><span>출장 공문이 온 날</span></div>
+      <div class="vx-ba" role="img" aria-label="고치기 전: 08시 30분부터 16시 30분까지 종일 41조. 고친 뒤: 08시 30분부터 13시 30분까지 41조, 13시 30분부터 16시 30분까지 출장.">
+        <div class="vx-row"><span class="vx-k">고치기 전</span><div class="vx-bar"><i class="t-s41" style="width:100%">41조 08:30~16:30</i></div></div>
+        <div class="vx-row vx-x"><span class="vx-k"></span><span class="vx-note"><b>출장 13:30~16:30</b>과 겹침 → <b>기결취소</b></span></div>
+        <div class="vx-row"><span class="vx-k">고친 뒤</span><div class="vx-bar"><i class="t-s41" style="width:62.5%">41조 ~13:30</i><i class="t-trip" style="width:37.5%">출장</i></div></div>
+      </div>
+      <button class="btn sm" data-go="vac" data-sec="blk">하루 일정 블록으로 확인하기</button>
+    </div>
+  </div>
 
-  <div class="panel" id="vac-menu">
+  <div class="vt-pane" id="sec-vwhatpane" data-vtp="what" role="tabpanel" hidden>
+    <div class="panel" id="vac-menu">
     <div class="sec-h"><h2>방학 중 무엇으로 올리나요?</h2></div>
     <ul class="map">
       <li><span class="map-s">교육청 주관 연수</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb trip">국내출장(관내)</b><small>개인출장관리</small></span></li>
       <li><span class="map-s">자율연수 · 대학원</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb trip">출장(연수)</b><small>개인출장관리</small></span></li>
       <li><span class="map-s">집 · 도서관에서 연수</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb t41">41조 연수</b><small>근무상황 · 장소에 자택, 도서관</small></span></li>
       <li><span class="map-s">국외 자율연수</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb t41">41조 연수</b><small>사유 「국외 자율 연수」 · 계획서 첨부</small></span></li>
-      <li><span class="map-s">개인 국외여행</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb lv">연가</b><small>41조 아님 · <a href="https://leave-of-absence-nu.vercel.app/" target="_blank" rel="noopener">휴가 규정 도우미 ↗</a></small></span></li>
+      <li><span class="map-s">개인 국외여행</span><span class="map-a" aria-hidden="true"></span><span class="map-t"><b class="mb lv">연가</b><small>사유 「공무외 국외여행(행선지)」 · 선택 「휴업일」 · <button class="link-btn inl" data-go="vac" data-sec="vabroad">기간·일수 계산 ›</button></small></span></li>
     </ul>
     <div class="map-tips">
       <p><b>여러 날 같은 시간</b> 신청 화면에서 <b>일반복</b>에 체크하면 한 번에 올라갑니다.</p>
@@ -2261,9 +2460,22 @@ footer.foot .disc b{color:var(--ink)}
     <p class="src">근거: 교원인사과-8180(2017.7.25.), 2018 유·초등 교육공무원 인사업무 처리 지침 375쪽, 제작자 정리 방학 중 복무 신청 안내</p>
   </div>
 
-  <div class="stf-warn" role="note"><span class="tf-m t" aria-hidden="true">!</span><span><b>영어회화전문강사·원어민 보조교사는 41조 연수가 아닙니다.</b> 영전강은 계약서에 적은 「근무지 외 연수」, 원어민은 휴가 외에는 정상 근무입니다. <button class="link-btn inl" data-go="staff">영전강·원어민 복무 보기 ›</button></span></div>
+    <div class="panel" id="sec-vabroad">
+      <div class="sec-h"><h2>국외여행·국외 연수, 기간과 일수</h2></div>
+      <div class="seg" id="ov-k" role="group" aria-label="무엇으로 가나요"><button data-ok="lv" aria-pressed="true">개인 여행 · 연가</button><button data-ok="s41" aria-pressed="false">국외 자율연수 · 41조</button></div>
+      <div class="field-row">
+        <div class="field"><label for="ov-d1">출발</label><input type="date" id="ov-d1"><input type="time" id="ov-t1" value="20:40" aria-label="출발 시각"></div>
+        <div class="field"><label for="ov-d2">도착</label><input type="date" id="ov-d2"><input type="time" id="ov-t2" value="20:00" aria-label="도착 시각"></div>
+      </div>
+      <div class="field"><label for="ov-dest">행선지</label><input class="txt" id="ov-dest" type="text" placeholder="예: 일본 오사카"></div>
+      <div id="ov-out" aria-live="polite"></div>
+      <p class="hint">실제 출발·도착 시각을 그대로 적습니다. 일수는 그 기간에 든 근무일(주말·공휴일 제외, 2026~2027년 공휴일 반영)만 셉니다. 근무시간은 계산기에서 정한 우리 학교 시각을 씁니다.</p>
+      <p class="src">근거: 제작자 정리 방학 중 복무 신청 안내</p>
+    </div>
 
-  <details class="panel fold"><summary class="fold-s"><span class="fh">방학·휴업일 복무</span><span class="fg">휴업일·재량휴업일도 근무일 · 41조는 근무·출장과 겹치면 안 됨</span></summary>
+    <div class="stf-warn" role="note"><span class="tf-m t" aria-hidden="true">!</span><span><b>영어회화전문강사·원어민 보조교사는 41조 연수가 아닙니다.</b> 영전강은 계약서에 적은 「근무지 외 연수」, 원어민은 휴가 외에는 정상 근무입니다. <button class="link-btn inl" data-go="staff">영전강·원어민 복무 보기 ›</button></span></div>
+
+    <details class="panel fold"><summary class="fold-s"><span class="fh">방학·휴업일 복무</span><span class="fg">휴업일·재량휴업일도 근무일 · 41조는 근무·출장과 겹치면 안 됨</span></summary>
     
     <div class="calc-rows stack">
       <div><span>휴업일은 공휴일이 아닙니다</span><span>수업이 없어도 근무일이므로 출근합니다. 학교장의 허가나 정당한 이유 없이 직장을 떠날 수 없습니다.</span></div>
@@ -2275,7 +2487,7 @@ footer.foot .disc b{color:var(--ink)}
     <p class="src">근거: 교육공무원법 제41조, 초·중등교육법 제64조·시행령 제47조</p>
   </details>
 
-  <div class="panel">
+    <div class="panel">
     <div class="sec-h"><h2>휴업과 휴교</h2></div>
     <div class="cmp">
       <div class="cc"><b class="cc-h">휴업</b>
@@ -2289,11 +2501,12 @@ footer.foot .disc b{color:var(--ink)}
     </div>
   </div>
 
-  <details class="audits fold"><summary class="fold-s"><span class="fh">감사에서 이렇게 지적됐어요</span><span class="fg">2건 · 눌러서 보기</span></summary><div class="audit-list">
+    <details class="audits fold"><summary class="fold-s"><span class="fh">감사에서 이렇게 지적됐어요</span><span class="fg">2건 · 눌러서 보기</span></summary><div class="audit-list">
     <div class="audit"><span class="chip bad">감사 지적</span><p>교사 여러 명이 가족여행, 동호회 여행처럼 연수 목적이 아닌 일로 41조 연수를 신청해 승인받았습니다.</p><p class="lesson">41조 연수는 연수 목적일 때만 신청합니다.</p></div>
     <div class="audit"><span class="chip bad">감사 지적</span><p>방학 중 방과후학교 강사로 학교에 출근해 수업하면서 같은 시간에 41조 연수를 신청해, 실제 복무와 나이스 근무상황이 맞지 않았습니다.</p><p class="lesson">출근해 일한 시간은 근무로 처리합니다.</p></div>
     <p class="src">출처: 인사실무 79쪽, 2026 감사 길라잡이 55~56쪽(광주광역시교육청)</p>
   </div></details>
+  </div>
 
   <button class="btn" data-casecat="방학">방학 사례 모아 보기 →</button>
 </section>
@@ -2660,6 +2873,8 @@ footer.foot .disc b{color:var(--ink)}
   </div>
   <div class="tgroup g-calc"><h2 class="tg-h">계산</h2><div class="tools-g">
       <button class="tool" data-go="calc" data-tk="calc"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="22" height="8" rx="2"/><path d="M17 10v8" /><rect x="17" y="10" width="8" height="8" rx="2" fill="currentColor" stroke="none" opacity=".35"/><path d="M7 22h4M7 6h8"/></svg></span><span class="tb"><b>초과근무 계산기</b><small>인정 시간, 몇 시까지 있어야 할지</small></span></button>
+      <button class="tool" data-go="vac" data-sec="vplan"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="22" height="19" rx="3"/><path d="M3 11h22M9 3v4M19 3v4"/><path d="M8 15h5M8 19h5M15 15h5"/></svg></span><span class="tb"><b>방학 복무 계획표</b><small>달력에 칠하면 나이스 목록과 결재라인이 나와요</small></span></button>
+      <button class="tool" data-go="vac" data-sec="vabroad"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 25 6l-6 18-5-7z"/><path d="m14 17 11-11"/></svg></span><span class="tb"><b>국외여행 기간·일수</b><small>출발·도착 시각으로 나이스 기간과 근무일 수</small></span></button>
       <button class="tool" data-go="jeong" data-tk="jeong"><span class="ti" aria-hidden="true"><svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="22" height="19" rx="3"/><path d="M3 11h22M9 3v4M19 3v4"/><path d="m9 18 3 3 7-7"/></svg></span><span class="tb"><b>정액분 15일 채우기</b><small>이번 달 출근일 여유, 15일 미달 시 감액</small></span></button>
   </div></div>
   <div class="tgroup g-judge"><h2 class="tg-h">판정</h2><div class="tools-g">
@@ -2989,12 +3204,14 @@ window.SCHOOL={
   links:{ leave:'https://leave-of-absence-nu.vercel.app/', gyeomjik:'https://external-lecture.vercel.app/' },   // 「휴가 규정 도우미」, 겸직 사이트 주소
   approvals:[
     {cat:'출장',name:'근무지내 출장',line:['교감'],go:'trip',notes:[
+      {k:'sch',t:'방학 중 출장을 방학 전에 미리 낼 때는 교무를 거치는 학교가 있습니다(교무–교감). 학교마다 다릅니다.'},
       {k:'law',t:'출장 명령의 근거는 학교장의 사전 승인이며, 외부기관 공문은 필수가 아닙니다.'},
       {k:'law',t:'왕복 2km 이내는 여비를 지급하지 않습니다.'},
       {k:'sch',t:'학생을 인솔하는 출장은 교장 결재를 받습니다.'},
       {k:'sch',t:'자격연수(여비 미지급), 시교육청 주관 직무연수도 근무지내 출장으로 올립니다.'},
       {k:'law',t:'교직원 체육대회는 교육청이 공무로 운영하고 시행 공문에 복무 처리가 명시된 경우에만 출장입니다. 친목·동문·교원단체 대회의 선수 참가는 출장이 아닙니다.'}]},
     {cat:'출장',name:'관외 출장',line:['교감','교장'],go:'trip',notes:[
+      {k:'sch',t:'방학 중 출장을 방학 전에 미리 낼 때는 교무를 거치는 학교가 있습니다(교무–교감–교장). 학교마다 다릅니다.'},
       {k:'law',t:'같은 시·군 밖이거나 왕복 12km 이상이면 근무지외 출장입니다.'},
       {k:'law',t:'다녀오면 바로 결과를 보고합니다. 가벼운 일은 말로 보고할 수 있습니다.'}]},
     {cat:'출장',name:'출장(연수)',line:['교감','교장'],notes:[
@@ -3013,7 +3230,7 @@ window.SCHOOL={
       {k:'law',t:'방학·재량휴업일에 신청하며 분 단위로 신청할 수 있습니다.'},
       {k:'law',t:'같은 시간에 근무·출장과 겹쳐 신청할 수 없습니다.'},
       {k:'law',t:'가족여행처럼 연수 목적이 아닌 경우에는 신청할 수 없습니다.'},
-      {k:'sch',t:'예시 학교: 방학 전 신청은 교무–교감(관내)·교무–교감–교장(관외), 방학 중 신청은 교감(관내)·교감–교장(관외)입니다.'},
+      {k:'sch',t:'방학 전에 한꺼번에 낼 때는 교무–교감–교장으로 올리는 학교가 많습니다. 학교마다 다릅니다.'},
       {k:'sch',t:'이미 결재된 41조를 고칠 때는 기결취소 후 다시 올립니다(교감–교장).'}]},
     {cat:'근무시간',name:'육아시간',line:['교감','교장'],link:'leave',notes:[
       {k:'sch',t:'하루 4시간 이상 근무하는 날 사용하며, 업무·교육활동·학교 행사에 지장이 없는 범위에서 주 단위로 신청합니다.'}]},
@@ -3067,7 +3284,9 @@ function show(v,sec){
   $$('[data-go]').forEach(b=>{ if(b.closest('.topnav,.tabbar')) b.setAttribute('aria-current', b.dataset.go===navKey?'page':'false');
     else if(b.closest('.subtabs')) b.setAttribute('aria-current', b.dataset.go===v?'page':'false') });
   if(v!=='home'){ try{localStorage.setItem('bokmu.view',v)}catch(e){} }
-  if(sec){const el=$('#sec-'+sec); if(el){ const tp=el.closest('[data-stp]'); if(tp){ staffTab(tp.dataset.stp); if(el===tp){ window.scrollTo(0,0); return } }
+  if(v==='vac'&&!sec&&typeof vacTab==='function') vacTab('plan');
+  if(sec==='blk'){ vacTab('plan'); const el=$('#blk'); setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30); return }
+  if(sec){const el=$('#sec-'+sec); if(el){ const tp=el.closest('[data-stp],[data-vtp]'); if(tp){ tp.dataset.stp?staffTab(tp.dataset.stp):vacTab(tp.dataset.vtp); if(el===tp){ window.scrollTo(0,0); return } }
     if(el.tagName==='DETAILS') el.open=true; setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),30);return}}
   window.scrollTo(0,0);
 }
@@ -3494,6 +3713,13 @@ const QA=[
   {c:'방학',q:'방학 중 교육청 연수는 41조로 올리나요',m:'x',a:'<strong>출장으로 올립니다.</strong> 교육청 주관 연수는 개인출장관리의 국내출장(관내)으로, 자율연수·대학원은 출장(연수)으로 신청합니다. 41조 연수는 자택·도서관처럼 근무지 밖에서 스스로 하는 연수입니다.',s:'제작자 정리 방학 중 복무 신청 안내'},
   {c:'방학',q:'방학 중 국외 자율연수',m:'o',a:'<strong>41조 연수로 신청할 수 있습니다.</strong> 사유를 「국외 자율 연수」로 적고 국외 연수 계획서를 나이스에 첨부합니다. 연수 목적이 아닌 개인 국외여행은 41조가 아니라 연가로 처리합니다.',s:'제작자 정리 방학 중 복무 신청 안내'},
   {c:'방학',q:'41조 연수를 여러 날 같은 시간으로 신청',m:'o',a:'<strong>일반복에 체크해 한 번에 올립니다.</strong> 날마다 따로 올리지 않아도 됩니다. 중간에 근무·출장이 있는 날은 빼고 신청합니다.',s:'제작자 정리 방학 중 복무 신청 안내'},
+  {c:'방학',q:'41조 연수 장소를 「자택」이라고 적어도 되나요',m:'o',a:'<strong>됩니다.</strong> 실제로 연수하는 곳을 적으면 되고, 구체적으로 적으면 더 좋습니다.',s:'제작자 정리 방학 중 복무 신청 안내'},
+  {c:'방학',q:'41조 연수 장소를 자택이 아닌 도서관으로 적어도 되나요',m:'o',a:'<strong>됩니다.</strong> 도서관처럼 실제로 연수하는 곳을 적습니다.',s:'제작자 정리 방학 중 복무 신청 안내'},
+  {c:'방학',q:'41조 연수 사유를 「독서연수」라고만 적어도 되나요',m:'t',a:'<strong>되지만 구체적으로 적는 것이 좋습니다.</strong> 예: 상담을 위한 독서 연수, 2022 개정 교육과정 연수, SW교육을 위한 컴퓨터 연수.',s:'제작자 정리 방학 중 복무 신청 안내'},
+  {c:'방학',q:'방학 중 출장을 방학 전에 미리 낼 때 결재라인',m:'t',a:'<strong>교무를 거치는 학교가 많습니다.</strong> 예시 학교는 방학 전에 낼 때 교무 → 교감(관내), 교무 → 교감 → 교장(관외)이고, 방학 중에 낼 때는 교감(관내), 교감 → 교장(관외)입니다. 결재라인은 학교마다 다르니 우리 학교 기준을 확인하세요.',s:'제작자 정리 방학 중 복무 신청 안내(학교마다 다름)'},
+  {c:'방학',q:'방학 중에 41조 연수를 고칠 때 결재라인',m:'o',a:'<strong>기결취소 후 교감 → 교장으로 다시 올립니다.</strong> 방학 전에 한꺼번에 낼 때(교무 → 교감 → 교장)와 달리, 방학 중에 고칠 때는 교감 → 교장으로 올리는 학교가 많습니다. 학교마다 다를 수 있습니다.',s:'교원인사과-8180(2017.7.25.), 제작자 정리 방학 중 복무 신청 안내'},
+  {c:'방학',q:'금요일 밤 비행기로 출발해 다음 주 토요일에 돌아오는 국외여행',m:'o',a:'<strong>실제 출발·도착 시각으로 기간을 적고, 근무일만 셉니다.</strong> 예: 8.4.(금) 20:40 ~ 8.12.(토) 20:00이면 금요일은 퇴근 뒤 출발이라 빠지고, 7·8·9·10·11일 5일입니다. 연가든 41조 국외 자율연수든 같은 방법입니다.',s:'제작자 정리 방학 중 복무 신청 안내'},
+  {c:'방학',q:'방학 중 개인 국외여행, 나이스에 무엇으로 올리나요',m:'o',a:'<strong>연가 - 연가로 올립니다.</strong> 사유는 「공무외 국외여행(행선지)」, 선택은 「휴업일」입니다. 연수 목적이 아니므로 41조가 아닙니다.',s:'제작자 정리 방학 중 복무 신청 안내'},
   {c:'방학',q:'방학 중 학교장 명령으로 하루 출근',m:'o',a:'<strong>정액분 출근일로 인정됩니다.</strong> 학교장 명령으로 출근해 복무규정상 근무시간(8시간) 이상 근무하면 정규 근무일로 보아 월 출근일수에 포함합니다.',s:'인사실무 71쪽'},
   {c:'근무시간',q:'지각·조퇴·외출을 여러 번 써서 합계 8시간',m:'o',a:'<strong>연가 1일이 공제됩니다.</strong> 지각·조퇴·외출과 반일연가는 종류를 구분하지 않고 시간을 누계하며, 누계 8시간을 연가 1일로 계산합니다.',s:'인사실무 76쪽'},
   {c:'근무시간',q:'교사 개인별로 출퇴근 시각을 조정',m:'x',a:'<strong>안 됩니다.</strong> 유연근무는 학교 단위로 운영합니다. 다만 업무 특성상 출퇴근 시각이 다른 영양교사, 유치원 방과후과정 담당교사는 개인별 조정이 가능합니다.',s:'인사실무 77쪽'},
@@ -3532,7 +3758,7 @@ const qe=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 const QORD=['초과근무','출장','근무시간','방학','영전강·원어민','기타'];
 const QCATS=['전체',...QORD.filter(c=>QA.some(x=>x.c===c)),...[...new Set(QA.map(x=>x.c))].filter(c=>!QORD.includes(c))];
 const VL={o:['○','된다'],x:['×','안 된다'],t:['△','조건부']};
-const QTOOL={초과근무:['calc','','초과근무 계산기'],출장:['trip','','출장 판정'],근무시간:['work','judge','지각·조퇴·외출 판정'],방학:['vac','','41조 일정 블록'],기타:['line','','결재라인'],'영전강·원어민':['staff','','영전강·원어민 복무']};
+const QTOOL={초과근무:['calc','','초과근무 계산기'],출장:['trip','','출장 판정'],근무시간:['work','judge','지각·조퇴·외출 판정'],방학:['vac','','방학 복무 길잡이'],기타:['line','','결재라인'],'영전강·원어민':['staff','','영전강·원어민 복무']};
 const isAudit=x=>/감사/.test(x.s||'');
 let qCat='전체', qMode='see', qAns='';
 const SVK='bokmu.solved';
@@ -3961,6 +4187,10 @@ const IDX=[
   {t:'원어민 캠프 복무관리 협조 공문',k:'도구',s:'원어민 캠프 영어캠프 다른 학교 근무지내 출장 여비부지급 협조 공문 서식1',run:()=>go('staff','neatswap')},
   {t:'원어민 유급휴가·캠프 일수 계산',k:'도구',s:'원어민 유급휴가 26일 남은 휴가 보상 캠프 일수 15일 합산',run:()=>go('staff','neatcalc')},
   {t:'과외교습 금지와 예외',k:'안내',s:'과외 과외교습 무상 교습 봉사활동 근로청소년 장애인 읍면',run:()=>go('know')},
+  {t:'방학 복무 계획표 (방학 전에 한꺼번에 내기)',k:'도구',s:'방학 복무 계획표 일괄 한꺼번에 방학 전 계획 41조 출장 연가 근무 일반복 나이스 목록 결재라인 교무',run:()=>go('vac','vplan')},
+  {t:'방학 중 복무 고치기·취소 (기결취소)',k:'안내',s:'기결취소 취소 수정 고치기 회수 상신 방학 중 출장 공문 41조 겹침 교감 교장',run:()=>go('vac','vfix')},
+  {t:'방학 전·중 결재라인',k:'안내',s:'방학 결재라인 교무 교감 교장 방학 전 방학 중 관내 관외 출장 41조',run:()=>go('vac','vline')},
+  {t:'국외여행·국외 연수 기간과 일수',k:'도구',s:'국외여행 해외여행 여행 출국 출발 도착 비행기 일수 기간 연가 휴업일 공무외 국외 자율연수 계획서',run:()=>go('vac','vabroad')},
   {t:'방학·41조 일정 블록',k:'도구',s:'방학 41조 연수 휴업일 재량휴업일 겹침 중복 출장 근무 빈 시간 가족여행',run:()=>go('vac')},
   {t:'휴업·휴교 복무',k:'안내',s:'휴업 휴교 휴업일 공휴일 출근 재량휴업 개교기념일',run:()=>go('vac')},
   {t:'지각·조퇴·외출 판정',k:'도구',s:'조퇴 외출 지각 병조퇴 병지각 병외출 반일연가 누계 8시간 연가 공제 사유 결재',run:()=>go('work','judge')},
@@ -4148,7 +4378,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-share]');
 /* 유의어 */
 function nrm(t){ return String(t).replace(/\s+/g,'').toLowerCase() }
 function qVariants(q){
-  const SYN={'영전강':['영어회화'],'영어강사':['영어회화'],'원어민':['원어민'],'neat':['원어민'],'캠프':['캠프'],'순회':['순회'],'해외':['국외여행'],'외국':['국외여행'],'야근':['초과근무'],'수학여행':['수학여행 밤'],'수련회':['수학여행 밤'],'수련활동':['수학여행 밤'],'숙박':['수학여행 밤','여비'],'점호':['수학여행 밤'],'순찰':['수학여행 밤'],'야간':['수학여행 밤'],'밤':['수학여행 밤'],'대기':['수학여행 밤'],'당직':['수학여행 밤'],'개정':['10.1 개정'],'부정':['부정 수령','부정수령'],'조력자':['부정수령'],'시간외':['초과근무'],'초근':['초과근무'],'반차':['반일연가'],'관외':['관외출장','근무지외'],'근무지외':['관외출장'],'관내':['근무지내'],'시내':['근무지내'],'출장비':['여비'],'연수':['41조','출장(연수)'],'유연':['유연근무'],'시차':['유연근무'],'늦게':['지각'],'일찍':['조퇴'],'사후':['사후결재'],'과외':['과외교습'],'겸직':['겸직'],'결재':['결재라인'],'정액':['정액분'],'무료조퇴':['정액분'],'수당':['정액분','초과근무'],'15일':['정액분'],'공문':['출장'],'허가':['출장','승인'],'용무':['개인용무','제외'],'제외':['개인용무'],'매식':['특근매식비'],'밥값':['특근매식비'],'식비':['특근매식비','여비'],'저녁':['특근매식비','공제'],'인솔':['병급','학생 인솔'],'배구':['체육대회'],'교육감배':['체육대회'],'교육장배':['체육대회'],'친선':['체육대회','동호회'],'동문':['체육대회','동호회'],'체육':['체육대회'],'대회':['체육대회','경시대회'],'답사':['사전답사'],'둘다':['병급'],'시험':['공가'],'연구사':['공가'],'장학사':['공가'],'면접':['공가'],'초빙':['초빙 면접','초빙교원'],'초빙교사':['초빙 면접'],'초빙교원':['초빙 면접'],'공모':['초빙 면접'],'내부형':['초빙 면접'],'학교옮기':['초빙 면접'],'예비군':['공가'],'민방위':['공가'],'검진':['공가'],'투표':['공가'],'헌혈':['공가'],'법원':['공가'],'장례':['특별휴가'],'결혼':['특별휴가'],'경조사':['특별휴가'],'휴가':['연가','휴가 규정 도우미'],'하루':['연가']};
+  const SYN={'기결':['기결취소'],'취소':['기결취소'],'일괄':['방학 복무 계획표'],'한꺼번에':['방학 복무 계획표'],'비행기':['국외여행'],'영전강':['영어회화'],'영어강사':['영어회화'],'원어민':['원어민'],'neat':['원어민'],'캠프':['캠프'],'순회':['순회'],'해외':['국외여행'],'외국':['국외여행'],'야근':['초과근무'],'수학여행':['수학여행 밤'],'수련회':['수학여행 밤'],'수련활동':['수학여행 밤'],'숙박':['수학여행 밤','여비'],'점호':['수학여행 밤'],'순찰':['수학여행 밤'],'야간':['수학여행 밤'],'밤':['수학여행 밤'],'대기':['수학여행 밤'],'당직':['수학여행 밤'],'개정':['10.1 개정'],'부정':['부정 수령','부정수령'],'조력자':['부정수령'],'시간외':['초과근무'],'초근':['초과근무'],'반차':['반일연가'],'관외':['관외출장','근무지외'],'근무지외':['관외출장'],'관내':['근무지내'],'시내':['근무지내'],'출장비':['여비'],'연수':['41조','출장(연수)'],'유연':['유연근무'],'시차':['유연근무'],'늦게':['지각'],'일찍':['조퇴'],'사후':['사후결재'],'과외':['과외교습'],'겸직':['겸직'],'결재':['결재라인'],'정액':['정액분'],'무료조퇴':['정액분'],'수당':['정액분','초과근무'],'15일':['정액분'],'공문':['출장'],'허가':['출장','승인'],'용무':['개인용무','제외'],'제외':['개인용무'],'매식':['특근매식비'],'밥값':['특근매식비'],'식비':['특근매식비','여비'],'저녁':['특근매식비','공제'],'인솔':['병급','학생 인솔'],'배구':['체육대회'],'교육감배':['체육대회'],'교육장배':['체육대회'],'친선':['체육대회','동호회'],'동문':['체육대회','동호회'],'체육':['체육대회'],'대회':['체육대회','경시대회'],'답사':['사전답사'],'둘다':['병급'],'시험':['공가'],'연구사':['공가'],'장학사':['공가'],'면접':['공가'],'초빙':['초빙 면접','초빙교원'],'초빙교사':['초빙 면접'],'초빙교원':['초빙 면접'],'공모':['초빙 면접'],'내부형':['초빙 면접'],'학교옮기':['초빙 면접'],'예비군':['공가'],'민방위':['공가'],'검진':['공가'],'투표':['공가'],'헌혈':['공가'],'법원':['공가'],'장례':['특별휴가'],'결혼':['특별휴가'],'경조사':['특별휴가'],'휴가':['연가','휴가 규정 도우미'],'하루':['연가']};
   const n=nrm(q), out=[n];
   Object.entries(SYN).forEach(([k,vs])=>{ if(n.includes(nrm(k))) vs.forEach(v=>out.push(nrm(v))) });
   return [...new Set(out)];
@@ -4184,7 +4414,7 @@ function renderTools(){
 }
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-phr]'); if(!b) return;
   go(b.dataset.pv); setTimeout(()=>{ const box=document.getElementById(b.dataset.phr); if(!box) return;
-    const tp=box.closest('[data-stp]'); if(tp) staffTab(tp.dataset.stp);
+    const tp=box.closest('[data-stp],[data-vtp]'); if(tp) tp.dataset.stp?staffTab(tp.dataset.stp):vacTab(tp.dataset.vtp);
     let d=box.closest('details'); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest('details') }
     box.closest('details').scrollIntoView({behavior:'smooth',block:'start'}) },60) });
 /* ---------- 출장: 수학여행 야간 ---------- */
@@ -4290,6 +4520,8 @@ function renderNowCard(){ const L=$('#nowc-list'); if(!L) return;
   const st=toM($('#r-start').value)||510, en=toM($('#r-end').value)||990, weekend=wd===0||wd===6;
   const why=[], it=[], add=x=>{ if(!it.some(y=>y.t===x.t)) it.push(x) };
   const vac=mo===1||mo===2||mo===8||(mo===7&&day>=15)||(mo===12&&day>=20);
+  if((mo===12&&day<=24)||(mo===7&&day<=20)){ why.push('방학 전이에요');
+    add({k:'방학 복무',t:'방학 복무, 한꺼번에 내기',s:'계획표에 칠하면 나이스 목록이 나와요',go:'vac',sec:'vplan'}) }
   if(weekend){ why.push('주말이에요');
     add({k:'초과근무',t:'주말에 나와 일한다면',s:'휴일은 1시간 공제 없이 모두 인정돼요',go:'calc'}) }
   if(vac){ why.push(mo===7||mo===12?'방학이 다가와요':'방학 중이에요');
@@ -4487,6 +4719,157 @@ function renderDD(){
   $('#nt-seg').addEventListener('click',e=>{ const b=e.target.closest('[data-nt]'); if(b) tl.dataset.hl=b.dataset.nt });
 })();
 renderYears(); renderYLChart(); renderDD();
+
+/* ══════ 방학 복무 길잡이 ══════ */
+function vacTab(k){ if(!['plan','fix','what'].includes(k)) return;
+  $$('#vt-tabs [data-vt]').forEach(b=>{ const on=b.dataset.vt===k; b.setAttribute('aria-pressed',on); b.setAttribute('aria-selected',on) });
+  $$('#v-vac [data-vtp]').forEach(p=>p.hidden=p.dataset.vtp!==k) }
+$('#vt-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-vt]'); if(b) vacTab(b.dataset.vt) });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-vtgo]'); if(!b) return; vacTab(b.dataset.vtgo); $('#vt-tabs').scrollIntoView({behavior:'smooth',block:'start'}) });
+/* 지금은 어느 때 */
+(function(){ const d=new Date(), mo=d.getMonth()+1, day=d.getDate();
+  const ph=(mo===12&&day<=24)||(mo===7&&day<=20)?'pre':(mo===1||mo===2||mo===8||(mo===12&&day>24)||(mo===7&&day>20))?'mid':'off';
+  $$('#vt-when [data-vw]').forEach(b=>b.classList.toggle('now',b.dataset.vw===ph));
+  $('#vw-now').innerHTML=ph==='pre'?`지금은 <b>방학 전</b>이에요. 방학 복무를 계획해 한꺼번에 낼 때입니다.`
+    :ph==='mid'?`지금은 <b>방학 중</b>이에요. 일정이 바뀌면 ②에서 고치는 법을 확인하세요.`
+    :`방학 전(7월·12월)에는 방학 복무를 미리 한꺼번에 냅니다.`;
+  if(ph==='mid') vacTab('plan');
+})();
+/* 언제 내느냐 결재라인 표 */
+(function(){ const C=l=>chain(l);
+  const rows=[['관내 출장',[['교무','교감'],'교무는 학교마다'],[['교감'],'']],
+    ['관외 출장',[['교무','교감','교장'],'교무는 학교마다'],[['교감','교장'],'']],
+    ['41조 연수',[['교무','교감','교장'],''],[['교감','교장'],'고칠 때(기결취소 후)']]];
+  $('#vl-t').innerHTML=`<div class="vl-r vl-h"><span></span><span>방학 <b>전</b>에 낼 때</span><span>방학 <b>중</b>에 낼 때</span></div>`
+    +rows.map(([k,b,d])=>`<div class="vl-r"><span class="vl-k">${k}</span><span class="vl-c">${C(b[0])}${b[1]?`<small>${b[1]}</small>`:''}</span><span class="vl-c">${C(d[0])}${d[1]?`<small>${d[1]}</small>`:''}</span></div>`).join('');
+})();
+/* ② 고치기·취소 */
+const VX={x1:'done',x2:'trip'};
+function renderVX(){
+  $$('#vx-1 [data-x1]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x1===VX.x1));
+  $$('#vx-2 [data-x2]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x2===VX.x2));
+  const what={trip:'출장 시간을 뺀 나머지 시간으로 41조를 다시 올리고, 출장은 개인출장관리에서 따로 올립니다.',
+    work:'학교에 나오는 시간을 뺀 나머지 시간으로 41조를 다시 올립니다. 학교 근무 시간은 복무를 따로 올리지 않습니다.',
+    change:'바뀐 날짜·시간으로 다시 올립니다.',cancel:'그날은 학교 근무가 됩니다. 다른 복무가 필요하면 새로 올립니다.'}[VX.x2];
+  let h;
+  if(VX.x1==='done'){
+    h=`<div class="ot-box"><b>결재된 복무를 <span style="color:var(--bad)">기결취소</span>합니다</b>
+      <ol class="vx-steps"><li>나이스에서 결재가 끝난 41조(또는 출장·연가)를 골라 <b>기결취소</b>를 상신합니다.</li>
+      <li>${what}</li><li>결재는 <b>교감 → 교장</b>으로 올리는 학교가 많습니다(학교마다 다름).</li></ol>
+      <p class="hint">41조 연수와 근무·출장은 같은 시간에 겹칠 수 없어 반드시 고쳐야 합니다.</p></div>`;
+  } else {
+    h=`<div class="ot-box ok"><b><i class="chip ok">○</i> 기결취소까지 하지 않아도 됩니다</b>
+      <ol class="vx-steps"><li>결재가 끝나기 전이면 상신한 건을 <b>회수(상신 취소)</b>합니다.</li><li>${what}</li><li>고친 내용으로 다시 상신합니다.</li></ol></div>`;
+  }
+  $('#vx-out').innerHTML=h }
+$('#vx-1').addEventListener('click',e=>{ const b=e.target.closest('[data-x1]'); if(b){ VX.x1=b.dataset.x1; renderVX() } });
+$('#vx-2').addEventListener('click',e=>{ const b=e.target.closest('[data-x2]'); if(b){ VX.x2=b.dataset.x2; renderVX() } });
+renderVX();
+/* 공통 날짜 도구 */
+const vpad=n=>String(n).padStart(2,'0'), vkey=d=>`${d.getFullYear()}-${vpad(d.getMonth()+1)}-${vpad(d.getDate())}`;
+const VW='일월화수목금토', vmd=d=>`${d.getMonth()+1}/${d.getDate()}(${VW[d.getDay()]})`;
+const vparse=k=>{ const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d) };
+const vwork=d=>d.getDay()>0&&d.getDay()<6&&!HOL[vkey(d)];
+const vhours=()=>{ const a=toM($('#r-start').value)??510, b=toM($('#r-end').value)??990; return [a,b] };
+/* B. 국외여행 기간·일수 */
+const OV={k:'lv'};
+function renderOV(){
+  $$('#ov-k [data-ok]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ok===OV.k));
+  const d1=$('#ov-d1').value, d2=$('#ov-d2').value, t1=$('#ov-t1').value||'00:00', t2=$('#ov-t2').value||'00:00', dest=($('#ov-dest').value||'').trim()||'행선지';
+  const O=$('#ov-out');
+  if(!d1||!d2){ O.innerHTML='<p class="hint">출발·도착 날짜를 고르면 나이스에 넣을 기간과 일수를 보여 드립니다.</p>'; return }
+  const A=vparse(d1), B=vparse(d2), a=toM(t1), b=toM(t2);
+  const sA=+A+a*6e4, sB=+B+b*6e4;
+  if(sB<=sA){ O.innerHTML='<div class="blk-verdict bad"><b>날짜 확인</b><span>도착이 출발보다 빠릅니다.</span></div>'; return }
+  const [hs,he]=vhours(); const full=[], part=[], off=[];
+  for(let d=new Date(A); d<=B; d.setDate(d.getDate()+1)){
+    if(!vwork(d)){ continue }
+    const ws=+d+hs*6e4, we=+d+he*6e4, ov=Math.max(0,Math.min(we,sB)-Math.max(ws,sA));
+    if(ov>=(he-hs)*6e4) full.push(new Date(d)); else if(ov>0) part.push([new Date(d),ov/6e4]); else off.push(new Date(d)) }
+  const per=`${A.getMonth()+1}.${A.getDate()}.(${VW[A.getDay()]}) ${t1} ~ ${B.getMonth()+1}.${B.getDate()}.(${VW[B.getDay()]}) ${t2}`;
+  const lv=OV.k==='lv';
+  const reason=lv?`공무외 국외여행(${dest})`:'국외 자율 연수';
+  O.innerHTML=`<div class="ov-res">
+    <div><span class="dg-k">나이스 기간</span><div class="ov-big">${per}</div></div>
+    <div><span class="dg-k">일수 · 근무일만</span><div class="ov-big">${full.length}일${part.length?` + 일부 ${part.length}일`:''}</div>
+      <div class="ov-days">${full.map(d=>`<span>${vmd(d)}</span>`).join('')}${part.map(([d,m])=>`<span class="part">${vmd(d)} ${kor(m)}</span>`).join('')}${off.map(d=>`<span class="off">${vmd(d)} 근무시간 밖</span>`).join('')}</div></div>
+    <div class="ov-rows">
+      <div><span>근무상황</span><b>${lv?'연가 - 연가':'연수 - 교육공무원법 제41조'}</b></div>
+      <div><span>사유</span><b>${esc(reason)}</b><button class="btn sm ghost" data-copy="${esc(reason)}">복사</button></div>
+      ${lv?`<div><span>선택</span><b>휴업일</b><small>방학(휴업일) 중일 때</small></div>`:`<div><span>장소</span><b>${esc(dest)}</b></div><div><span>첨부</span><b>국외 연수 계획서</b><small>나이스에 파일 첨부</small></div>`}
+    </div>
+    <p class="hint">${lv?'개인 여행은 연수가 아니므로 41조로 올릴 수 없습니다.':'연수 목적이 아닌 여행은 41조가 아니라 연가로 올립니다.'}${part.length?' 일부만 겹치는 날은 겹친 시간만큼 들어갑니다.':''} 국외여행은 학교마다 사전 신고 절차가 따로 있을 수 있습니다.</p>
+  </div>`; }
+['ov-d1','ov-d2','ov-t1','ov-t2','ov-dest'].forEach(id=>$('#'+id).addEventListener('input',renderOV));
+['ov-d1','ov-d2','ov-t1','ov-t2'].forEach(id=>$('#'+id).addEventListener('change',renderOV));
+$('#ov-k').addEventListener('click',e=>{ const b=e.target.closest('[data-ok]'); if(b){ OV.k=b.dataset.ok; renderOV() } });
+renderOV();
+/* ① 방학 복무 계획표 */
+const VPN={s41:'41조 연수',work:'학교 근무',trip:'출장',leave:'연가'};
+const VP={brush:'s41',when:'before',cells:{}};
+(function(){ const d=new Date(), y=d.getFullYear(), m=d.getMonth()+1;
+  const win=m>=10||m<=2, yy=m>=10?y+1:y;
+  $('#vp-s').value=win?`${yy}-01-04`:`${y}-07-27`; $('#vp-e').value=win?`${yy}-01-29`:`${y}-08-21`;
+  const [hs]=vhours(); $('#vp-split').value=hhmm(hs+300); })();
+function vpDays(){ const s=$('#vp-s').value, e=$('#vp-e').value; if(!s||!e) return [];
+  const A=vparse(s), B=vparse(e), out=[]; if(B<A) return [];
+  for(let d=new Date(A); d<=B && out.length<120; d.setDate(d.getDate()+1)) out.push(new Date(d)); return out }
+function vpGet(k){ return VP.cells[k]||(VP.cells[k]=['s41','s41']) }
+function renderVP(){
+  const days=vpDays(), C=$('#vp-cal');
+  if(!days.length){ C.innerHTML='<p class="hint">방학 시작·끝 날짜를 고르세요.</p>'; $('#vp-list').innerHTML=''; $('#vp-sum').innerHTML=''; return }
+  const first=new Date(days[0]); first.setDate(first.getDate()-((first.getDay()+6)%7));
+  const last=days[days.length-1]; const inR=d=>d>=days[0]&&d<=last;
+  let h=`<div class="vp-wk vp-hd">${['월','화','수','목','금'].map(x=>`<span>${x}</span>`).join('')}</div>`;
+  for(let w=new Date(first); w<=last; w.setDate(w.getDate()+7)){
+    h+='<div class="vp-wk">';
+    for(let i=0;i<5;i++){ const d=new Date(w); d.setDate(w.getDate()+i); const k=vkey(d);
+      if(!inR(d)){ h+='<div class="vp-c out"></div>'; continue }
+      if(HOL[k]){ h+=`<div class="vp-c hol"><span class="vp-d">${d.getMonth()+1}/${d.getDate()}</span><small>${esc(HOL[k])}</small></div>`; continue }
+      const c=vpGet(k);
+      h+=`<div class="vp-c"><button class="vp-d" data-vpd="${k}" aria-label="${vmd(d)} 하루 전체 칠하기">${d.getMonth()+1}/${d.getDate()}</button>${c.map((t,j)=>`<button class="vp-h t-${t}" data-vpk="${k}" data-vph="${j}" aria-label="${vmd(d)} ${j?'오후':'오전'} ${VPN[t]}">${j?'오후':'오전'}</button>`).join('')}</div>` }
+    h+='</div>' }
+  C.innerHTML=h; renderVPList(days) }
+function renderVPList(days){
+  const [hs,he]=vhours(), sp=toM($('#vp-split').value)??(hs+300), wd=days.filter(vwork);
+  const span=(c,t)=>c[0]===t&&c[1]===t?[hs,he]:c[0]===t?[hs,sp]:c[1]===t?[sp,he]:null;
+  const groups=[];
+  ['s41','trip','leave','work'].forEach(t=>{ let g=null;
+    wd.forEach(d=>{ const k=vkey(d), c=vpGet(k), sn=span(c,t);
+      const prev=g&&g.end, contig=prev&&(+d-+prev===864e5);
+      if(sn&&g&&contig&&g.a===sn[0]&&g.b===sn[1]){ g.end=d; g.n++ }
+      else { if(g) groups.push(g); g=sn?{t,start:d,end:d,a:sn[0],b:sn[1],n:1}:null } });
+    if(g) groups.push(g) });
+  groups.sort((x,y)=>x.start-y.start||Object.keys(VPN).indexOf(x.t)-Object.keys(VPN).indexOf(y.t));
+  const B=VP.when==='before';
+  const line={s41:B?[['교무','교감','교장']]:[['교감','교장']], trip:B?[['교무','교감'],['교무','교감','교장']]:[['교감'],['교감','교장']], leave:[['교감','교장']]};
+  const cnt={s41:0,work:0,trip:0,leave:0};
+  wd.forEach(d=>{ const c=vpGet(vkey(d)); c.forEach(t=>cnt[t]+=.5) });
+  $('#vp-sum').innerHTML=Object.keys(VPN).filter(t=>cnt[t]).map(t=>`<span class="t-${t}"><i></i>${VPN[t]} ${cnt[t]}일</span>`).join('')+`<span>근무일 ${wd.length}일</span>`;
+  const txt=[];
+  $('#vp-list').innerHTML=groups.map(g=>{
+    const per=g.n>1?`${vmd(g.start)} ~ ${vmd(g.end)}`:vmd(g.start), tm=`${hhmm(g.a)}~${hhmm(g.b)}`;
+    let how='', meta='';
+    if(g.t==='work'){ how='복무 입력 없음'; }
+    else if(g.t==='s41'){ how=`나이스 근무상황 · 연수(교육공무원법 제41조)${g.n>1?' · <span class="rb">일반복 체크</span>':''}`; meta=line.s41.map(chain).join('') }
+    else if(g.t==='trip'){ how='개인출장관리 · 교육청 연수는 국내출장(관내), 자율연수는 출장(연수)'; meta=`<small>관내</small>${chain(line.trip[0])}<small>관외</small>${chain(line.trip[1])}` }
+    else { how=`나이스 근무상황 · 연가${g.n>1?' · <span class="rb">일반복 체크</span>':''}`; meta=line.leave.map(chain).join('') }
+    txt.push(`${VPN[g.t]} | ${per} ${g.t==='leave'?'':tm} | ${g.n}일${g.t==='work'?' | 복무 입력 없음':(g.n>1&&g.t!=='trip'?' | 일반복 체크':'')}`);
+    return `<li class="t-${g.t}"><div><b>${VPN[g.t]}</b> · <span class="num">${per}</span>${g.t==='leave'?'':` · <span class="num">${tm}</span>`} · ${g.n}일<div class="vp-meta"><span>${how}</span>${meta}</div></div></li>` }).join('')
+    || '<li><div>칠한 복무가 없습니다.</div></li>';
+  VP.text=`방학 복무 계획 (${B?'방학 전':'방학 중'} 상신)\n`+txt.join('\n');
+}
+$('#vp-cal').addEventListener('click',e=>{
+  const h=e.target.closest('[data-vpk]'), d=e.target.closest('[data-vpd]'); if(!h&&!d) return;
+  const k=(h||d).dataset.vpk||(h||d).dataset.vpd, c=vpGet(k), b=VP.brush;
+  if(d||b==='leave'){ c[0]=c[1]=b } else { const j=+h.dataset.vph; c[j]=b; if(b!=='leave'&&c[1-j]==='leave') c[1-j]='s41' }
+  renderVP() });
+$('#vp-brush').addEventListener('click',e=>{ const b=e.target.closest('[data-b]'); if(!b) return; VP.brush=b.dataset.b; $$('#vp-brush [data-b]').forEach(x=>x.setAttribute('aria-pressed',x===b)) });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-vpall]'); if(!b) return; vpDays().forEach(d=>{ VP.cells[vkey(d)]=[b.dataset.vpall,b.dataset.vpall] }); renderVP() });
+$('#vp-when').addEventListener('click',e=>{ const b=e.target.closest('[data-w]'); if(!b) return; VP.when=b.dataset.w; $$('#vp-when [data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderVP() });
+['vp-s','vp-e','vp-split'].forEach(id=>{ $('#'+id).addEventListener('change',renderVP); $('#'+id).addEventListener('input',renderVP) });
+$('#vp-copy').addEventListener('click',e=>copyText(VP.text||'',e.currentTarget));
+renderVP();
 
 
 /* ---------- 시작 ---------- */
