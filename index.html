@@ -4589,7 +4589,7 @@ function staffTab(k){ if(k!=='ycs'&&k!=='neat') return;
   $$('#stf-tabs [data-st]').forEach(b=>{ const on=b.dataset.st===k; b.setAttribute('aria-pressed',on); b.setAttribute('aria-selected',on) });
   $$('#v-staff [data-stp]').forEach(p=>p.hidden=p.dataset.stp!==k);
   try{ localStorage.setItem('bokmu.staff',k) }catch(e){} }
-$('#stf-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(b) staffTab(b.dataset.st) });
+$('#stf-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(!b) return; staffTab(b.dataset.st); if(typeof paneTop==='function') paneTop('#stf-tabs') });
 try{ const k=localStorage.getItem('bokmu.staff'); if(k) staffTab(k) }catch(e){}
 const yc={cap:20,used:0,now:0}, nc={lvUsed:0,lvNow:0,cpPast:0,cpMain:0,cpCoop:0};
 function renderYC(){ Object.keys(yc).forEach(k=>$('#yc-'+k).textContent=yc[k]); if(typeof renderYears==='function') setTimeout(renderYears);
@@ -4724,7 +4724,11 @@ renderYears(); renderYLChart(); renderDD();
 function vacTab(k){ if(!['plan','fix','what'].includes(k)) return;
   $$('#vt-tabs [data-vt]').forEach(b=>{ const on=b.dataset.vt===k; b.setAttribute('aria-pressed',on); b.setAttribute('aria-selected',on) });
   $$('#v-vac [data-vtp]').forEach(p=>p.hidden=p.dataset.vtp!==k) }
-$('#vt-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-vt]'); if(b) vacTab(b.dataset.vt) });
+/* 탭을 누르면 그 탭 내용의 처음이 보이도록(머리띠·탭 아래로) 올립니다 */
+function paneTop(sel){ const p=document.querySelector(sel); if(!p) return; const hd=document.querySelector('header.top'), tb=document.getElementById('vt-tabs');
+  const off=(hd?hd.offsetHeight:56)+(tb&&sel.includes('vtp')?tb.offsetHeight+12:12);
+  if(p.getBoundingClientRect().top<off){ window.scrollTo({top:window.scrollY+p.getBoundingClientRect().top-off,behavior:'smooth'}) } }
+$('#vt-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-vt]'); if(!b) return; vacTab(b.dataset.vt); paneTop(`#v-vac [data-vtp="${b.dataset.vt}"]`) });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-vtgo]'); if(!b) return; vacTab(b.dataset.vtgo); $('#vt-tabs').scrollIntoView({behavior:'smooth',block:'start'}) });
 /* 지금은 어느 때 */
 (function(){ const d=new Date(), mo=d.getMonth()+1, day=d.getDate();
