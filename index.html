@@ -4,6 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&display=swap&text=%ED%95%9C%EB%88%88%EC%97%90">
 <style>
 /* Layout: 720px 중앙 단일 칼럼(헤더 동일), 모바일 하단 탭바. 근무상황부의 시간 눈금을 시그니처로 사용 */
 :root{
@@ -750,6 +751,11 @@ details.how>summary,details.more>summary{min-height:44px}
 .crumb{justify-self:start;border:0;background:none;padding:0 4px 0 0;min-height:36px;font-size:14px;font-weight:600;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px;margin-bottom:-18px}
 .crumb span{font-size:18px;line-height:1}
 .crumb:hover{color:var(--accent)}
+.crumb{border:1.5px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:var(--accent-soft);border-radius:999px;padding:0 16px 0 10px;min-height:42px;font-size:15px;font-weight:700;color:var(--accent);gap:6px;box-shadow:0 1px 3px rgb(0 0 0 / .08);transition:background .15s,border-color .15s,transform .1s}
+.crumb span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--surface);font-size:17px;font-weight:800;line-height:1;padding-bottom:2px}
+.crumb:hover{background:var(--surface);border-color:var(--accent);color:var(--accent)}
+.crumb:active{transform:scale(.97)}
+.crumb:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
 .base-msg{flex-basis:100%;font-size:13.5px;font-weight:600;color:var(--ok);background:var(--ok-soft);border-radius:8px;padding:6px 10px}
 .case-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-14px}
 .case-tools span{font-size:13.5px;color:var(--ink-2)}
@@ -1481,6 +1487,117 @@ footer.foot .disc b{color:var(--ink)}
 #yl-rate{display:inline-flex}
 #v-staff .blk-verdict b{white-space:normal}
 @media (max-width:480px){ .stf-seg{display:grid!important;grid-template-columns:1fr} }
+
+/* ── 홈: 근무상황 신청서(부드러운 판) — 결재란과 도장은 살리고 선은 가볍게 ── */
+:root{--seal:#C4261D;--cell:#F3F6F8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--seal:#EE5A4E;--cell:#1B2733}}
+:root[data-theme="dark"]{--seal:#EE5A4E;--cell:#1B2733}
+:root[data-theme="light"]{--seal:#C4261D;--cell:#F3F6F8}
+.home-top.sheet{display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 0;overflow:hidden}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px 18px;padding-bottom:18px}
+.sheet-title{display:grid;gap:8px;min-width:0}
+.sheet .home-h{font-size:clamp(26px,6.6vw,34px);line-height:1.28}
+.kyul{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,50px);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:2px;background:var(--surface)}
+.kyul span{display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--ink-3);height:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--cell)}
+.kyul i{position:relative;height:50px;border-right:1px solid var(--line)}
+.kyul span:nth-child(3),.kyul i:last-child{border-right:0}
+.seal{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border:2.5px solid var(--seal);border-radius:50%;color:var(--seal);display:grid;place-items:center;font-family:"Nanum Myeongjo","NanumMyeongjo","AppleMyungjo","Batang",serif;font-weight:800;font-size:12px;letter-spacing:-.05em;transform:rotate(-12deg);opacity:.88}
+.seal::after{content:"";position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--seal) 50%,transparent);border-radius:50%}
+@media (prefers-reduced-motion: no-preference){
+  .seal{animation:seal-press .55s cubic-bezier(.2,.9,.3,1.25) .35s both}
+  @keyframes seal-press{0%{transform:rotate(-12deg) scale(1.8);opacity:0}60%{opacity:.92}100%{transform:rotate(-12deg) scale(1);opacity:.88}}
+}
+.frow{display:grid;grid-template-columns:72px 1fr;border-top:1px solid var(--line);margin:0 -20px}
+.frow>.fk{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--cell);font-size:13px;font-weight:600;color:var(--ink-3);padding:8px 6px;line-height:1.35}
+.frow>.fv{min-width:0;padding:12px 16px}
+.sheet .gsearch{margin:0}
+.home-top.sheet .gsearch .search{box-shadow:none}
+.sheet .hot,.sheet .who-pick{margin:0}
+.sheet .hot .hot-k,.sheet .who-pick .hot-k{display:none}
+.sheet .news{margin:0;padding:8px 12px;min-height:0}
+@media (max-width:560px){
+  .home-top.sheet{padding:16px 16px 0}
+  .frow{margin:0 -16px;grid-template-columns:56px 1fr}
+  .frow>.fv{padding:10px 12px}
+  .sheet-head{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding-bottom:14px}
+  .sheet-title{display:contents}
+  .sheet .eyebrow{grid-column:1;grid-row:1;align-self:center}
+  .kyul{grid-column:2;grid-row:1;margin-top:0;grid-template-columns:repeat(3,38px)}
+  .kyul span{height:20px;font-size:11px}
+  .kyul i{height:38px}
+  .seal{width:32px;height:32px;margin:-16px 0 0 -16px;font-size:9.5px;border-width:2px}
+  .sheet .home-h{grid-column:1/-1;grid-row:2}
+}
+
+/* ── 도식: 1년 띠 ── */
+.yr{display:grid;gap:6px;overflow-x:auto}
+.yr-row{display:grid;grid-template-columns:96px repeat(12,minmax(20px,1fr));gap:2px;align-items:stretch}
+.yr-k{display:grid;align-content:center;gap:3px;padding-right:6px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.25}
+.yr-k small{font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.yr-m{display:grid;place-items:center;font-size:11.5px;font-family:var(--f-num);color:var(--ink-3);height:20px}
+.yr-m.v{color:var(--ink);font-weight:700}
+.yr-c{position:relative;height:30px;border-radius:4px;background:var(--bg)}
+.yr-c.sem{background:var(--bg)}
+.yr-c.vac{background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.yr-c.half{background:linear-gradient(90deg,var(--bg) 50%,color-mix(in srgb,var(--accent) 16%,var(--surface)) 50%)}
+.yr-c.ok{background:var(--ok)}
+.yr-c.okh{background:linear-gradient(90deg,var(--bg) 50%,var(--ok) 50%)}
+.yr-c.lv{background:color-mix(in srgb,var(--warn) 22%,var(--surface))}
+.yr-c.lv2{background:var(--warn)}
+.yr-c.lv2h{background:linear-gradient(90deg,color-mix(in srgb,var(--warn) 22%,var(--surface)) 50%,var(--warn) 50%)}
+.yr-c.no{background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 6px)}
+.yr-c.camp{background:var(--sch)}
+.yr-c.camph{background:linear-gradient(90deg,var(--bg) 50%,var(--sch) 50%)}
+.yr-c.cond{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--warn) 45%,transparent) 0 3px,transparent 3px 7px)}
+.yr-meter{display:block;height:5px;border-radius:3px;background:var(--sunken);overflow:hidden;margin-top:2px}
+.yr-meter i{display:block;height:100%;background:var(--ok)}
+.yr-meter.bad i{background:var(--bad)}
+.yr-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.yr-legend span{display:inline-flex;align-items:center;gap:6px}
+.yr-legend i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.yr-legend i.vac{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.yr-legend i.ok{background:var(--ok)}.yr-legend i.lv2{background:var(--warn)}.yr-legend i.lv{background:color-mix(in srgb,var(--warn) 22%,var(--surface))}
+.yr-legend i.no{background:repeating-linear-gradient(45deg,var(--line-2,var(--hatch)) 0 2px,transparent 2px 5px);border:1px solid var(--line)}
+.yr-legend i.camp{background:var(--sch)}
+.yr-legend i.cond{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--warn) 55%,transparent) 0 2px,transparent 2px 5px);border:1px solid var(--line)}
+.yr-warn{font-size:13px;color:var(--bad);font-weight:600}
+@media (max-width:480px){ .yr-row{grid-template-columns:74px repeat(12,minmax(18px,1fr))} .yr-k{font-size:12px} .yr-m{font-size:10.5px} }
+/* ── 도식: 연가 계단 ── */
+.yl-chart svg{display:block;width:100%;height:auto}
+.yl-chart .ax{stroke:var(--line);stroke-width:1}
+.yl-chart .gl{stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.yl-chart .t{fill:var(--ink-3);font-size:10px;font-family:var(--f-num)}
+.yl-chart .bar{fill:color-mix(in srgb,var(--accent) 28%,var(--surface))}
+.yl-chart .bar.first{fill:none;stroke:color-mix(in srgb,var(--accent) 45%,var(--surface));stroke-dasharray:3 2}
+.yl-chart .bar.on{fill:var(--accent)}
+.yl-chart .bar.first.on{fill:color-mix(in srgb,var(--accent) 55%,var(--surface));stroke:var(--accent)}
+.yl-chart .v{fill:var(--accent);font-size:12px;font-weight:800;font-family:var(--f-num)}
+.yl-chart .cap{fill:var(--ink-2);font-size:10.5px}
+/* ── 도식: 국외여행 D-day ── */
+.dd{position:relative;padding:40px 8px 0}
+.dd-ax{position:relative;height:8px;border-radius:4px;background:var(--sunken)}
+.dd-z{position:absolute;top:0;bottom:0;border-radius:4px}
+.dd-z.prep{background:var(--ok)}
+.dd-z.late{background:var(--bad)}
+.dd-z.wait{background:color-mix(in srgb,var(--accent) 30%,var(--surface))}
+.dd-p{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--ink)}
+.dd-p.due{border-color:var(--ok)} .dd-p.due.late{border-color:var(--bad)}
+.dd-p.dep{border-color:var(--accent);width:18px;height:18px}
+.dd-l{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:12px;line-height:1.35;text-align:center;color:var(--ink-2)}
+.dd-l b{display:block;font-size:13px;color:var(--ink)}
+.dd-l.up{bottom:calc(100% + 8px)} .dd-l.dn{top:calc(100% + 8px)}
+.dd-l.edge-l{transform:none} .dd-l.edge-r{transform:translateX(-100%);text-align:right}
+.dd-now{position:absolute;top:-10px;bottom:-10px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.dd-steps{display:flex;gap:4px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2);margin-top:50px}
+.dd-steps span{background:var(--ok-soft);color:var(--ok);font-weight:700;border-radius:4px;padding:1px 6px}
+.dd-steps.late span{background:var(--bad-soft);color:var(--bad)}
+/* ── 도식: 수학여행 밤 ── */
+.nt-sum{grid-column:2;font-size:12.5px;color:var(--ink-2);margin:-2px 0 4px}
+.nt-sum b{color:var(--ok)}
+.nt-sum small{color:var(--ink-3)}
+.nt-bar i[data-k]{cursor:pointer}
+.nt-tl[data-hl] .nt-bar i{opacity:.28;transition:opacity .15s}
+.nt-tl[data-hl="w"] .nt-bar i.w,.nt-tl[data-hl="d"] .nt-bar i.d,.nt-tl[data-hl="r"] .nt-bar i.r,.nt-tl[data-hl="r"] .nt-bar i.e,.nt-tl[data-hl="d"] .nt-bar i.b{opacity:1}
 </style>
 
 <header class="top">
@@ -1506,17 +1623,22 @@ footer.foot .disc b{color:var(--ink)}
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="home-top">
-    <div class="eyebrow">교육공무원 복무 길잡이 <span class="unoff">개인 제작 · 교육청 공식 사이트 아님</span></div>
-    <h1 class="home-h">오늘 어떤 복무를 올리시나요?</h1>
-    <div class="gsearch">
+  <div class="home-top sheet">
+    <div class="sheet-head">
+      <div class="sheet-title">
+        <div class="eyebrow">교육공무원 복무 길잡이 <span class="unoff">개인 제작 · 교육청 공식 사이트 아님</span></div>
+        <h1 class="home-h">오늘 어떤 복무를 올리시나요?</h1>
+      </div>
+      <div class="kyul" aria-hidden="true"><span>담당</span><span>교감</span><span>교장</span><i></i><i></i><i><b class="seal">한눈에</b></i></div>
+    </div>
+    <div class="frow"><span class="fk">사유</span><div class="fv"><div class="gsearch">
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input id="g-q" type="search" placeholder="상황을 그대로 적어 보세요" aria-label="복무 검색" autocomplete="off">
       </div>
       <div class="g-res" id="g-res" hidden></div>
-    </div>
-    <div class="hot" role="group" aria-label="자주 찾는 말">
+    </div></div></div>
+    <div class="frow"><span class="fk">자주<br>찾는 말</span><div class="fv"><div class="hot" role="group" aria-label="자주 찾는 말">
       <span class="hot-k">자주 찾는 말</span>
       <button data-hot="시험 보러 감">시험 보러 감</button>
       <button data-hot="출장 여비">출장 여비</button>
@@ -1525,14 +1647,14 @@ footer.foot .disc b{color:var(--ink)}
       <button data-hot="집에서 바로 출장">집에서 바로 출장</button>
       <button data-hot="반일연가">반일연가</button>
       <button data-hot="수학여행 밤">수학여행 밤</button>
-    </div>
-    <button class="news" data-go="calc" data-sec="rev"><span class="news-k">10.1 개정</span><span class="news-t">초과근무 1일 상한 폐지 · 부정수령 제재와 근무확인 강화</span><i aria-hidden="true">›</i></button>
-    <div class="who-pick" role="group" aria-label="누구의 복무인가요?">
+    </div></div></div>
+    <div class="frow"><span class="fk">대상</span><div class="fv"><div class="who-pick" role="group" aria-label="누구의 복무인가요?">
       <span class="hot-k">누구의 복무인가요?</span>
       <span class="wp-on" aria-current="true">교원</span>
       <button data-go="staff" data-sec="ycs">영어회화전문강사</button>
       <button data-go="staff" data-sec="neat">원어민 보조교사</button>
-    </div>
+    </div></div></div>
+    <div class="frow"><span class="fk">알림</span><div class="fv"><button class="news" data-go="calc" data-sec="rev"><span class="news-k">10.1 개정</span><span class="news-t">초과근무 1일 상한 폐지 · 부정수령 제재와 근무확인 강화</span><i aria-hidden="true">›</i></button></div></div>
   </div>
   <button class="resume" id="resume" hidden><span>보던 화면 이어 보기</span><b></b><i aria-hidden="true">›</i></button>
 
@@ -2031,20 +2153,22 @@ footer.foot .disc b{color:var(--ink)}
 
     <p class="nt-lead">숙박형 현장체험학습(수학여행·수련활동)의 밤은 <b>무엇을 하고 있었는지</b>로 나눕니다. 학생지도를 하면 실근무, 근무조로 정해져 즉시 대응할 수 있게 대기하면 야간대기, 근무조가 아니어서 쉬면 휴식입니다.</p>
 
-    <div class="nt-tl" role="img" aria-label="예시: 21시부터 23시까지 인솔교사 모두 실근무. 근무조 교사는 23시부터 3시까지 야간대기, 그중 1시부터 1시 30분은 휴게. 근무조 외 교사는 23시부터 휴식, 1시 20분부터 40분간 긴급 대응한 시간만 사후 인정.">
+    <div class="nt-tl" id="nt-tl" role="img" aria-label="예시: 21시부터 23시까지 인솔교사 모두 실근무. 근무조 교사는 23시부터 3시까지 야간대기, 그중 1시부터 1시 30분은 휴게. 근무조 외 교사는 23시부터 휴식, 1시 20분부터 40분간 긴급 대응한 시간만 사후 인정.">
       <div class="nt-ticks" aria-hidden="true"><span style="left:0%">21</span><span style="left:20%">23</span><span style="left:40%">01</span><span style="left:60%">03</span><span style="left:80%">05</span><span style="left:100%">07</span></div>
       <div class="nt-row"><span class="nt-who">근무조 교사</span><div class="nt-bar">
         <i class="w" style="left:0%;width:20%"><em>점호</em></i>
         <i class="d" style="left:20%;width:20%"><em>대기</em></i>
         <i class="b" style="left:40%;width:5%"></i>
         <i class="d" style="left:45%;width:15%"></i>
-        <i class="r" style="left:60%;width:40%"><em>휴식</em></i></div></div>
+        <i class="r" style="left:60%;width:40%"><em>휴식</em></i></div>
+        <p class="nt-sum"><b>인정 5시간 30분</b> = 점호 2시간 + 대기 3시간 30분 <small>(휴게 30분 빼고)</small></p></div>
       <div class="nt-row"><span class="nt-who">근무조 외 교사</span><div class="nt-bar">
         <i class="w" style="left:0%;width:20%"><em>점호</em></i>
         <i class="r" style="left:20%;width:80%"><em>휴식</em></i>
-        <i class="e" style="left:43.3%;width:6.7%" title="01:20~02:00 긴급 대응"></i></div></div>
+        <i class="e" style="left:43.3%;width:6.7%" title="01:20~02:00 긴급 대응"></i></div>
+        <p class="nt-sum"><b>인정 2시간 40분</b> = 점호 2시간 + 긴급 대응 40분 <small>(대응기록 필요)</small></p></div>
       <div class="nt-legend" aria-hidden="true"><span><i class="w"></i>실근무 ○</span><span><i class="d"></i>야간대기 ○</span><span><i class="b"></i>근무계획 속 휴게 ×</span><span><i class="r"></i>휴식 ×</span><span><i class="e"></i>긴급 대응 · 사후 ○</span></div>
-      <p class="nt-note">예시 일정입니다. 실제 시각과 근무조는 학교의 근무계획(근무편성표)으로 정합니다.</p>
+      <p class="nt-note">예시 일정입니다. 실제 시각과 근무조는 학교의 근무계획(근무편성표)으로 정합니다. 띠의 칸을 누르면 아래에서 인정 기준을 보여 드려요.</p>
     </div>
 
     <div class="ot-h"><h3>그 시간에 나는 어느 쪽인가요?</h3><span>눌러서 확인</span></div>
@@ -2356,6 +2480,12 @@ footer.foot .disc b{color:var(--ink)}
       </div>
     </div>
 
+
+    <div class="panel" id="sec-ycsyear">
+      <div class="sec-h"><h2>1년을 한 줄로 보기</h2><span>방학 시기는 학교마다 달라요(예시)</span></div>
+      <div class="yr" id="yr-ycs" role="img" aria-label="영어회화전문강사의 1년: 근무지 외 연수는 여름·겨울방학에만, 연가는 교육과정에 지장 없는 기간에 씁니다."></div>
+      <p class="hint">아래 계산기에 넣은 계약서 일수·쓴 날·연가 일수가 이 띠에 바로 반영됩니다.</p>
+    </div>
     <div class="panel" id="sec-ycscalc">
       <div class="sec-h"><h2>근무지 외 연수, 며칠 남았나요?</h2></div>
       <p class="hint">연간 20일이 기준이고, 학교 상황에 따라 10% 범위(18~22일)에서 늘리거나 줄일 수 있습니다. 계약서에 적힌 기간만큼 쓸 수 있습니다.</p>
@@ -2391,6 +2521,7 @@ footer.foot .disc b{color:var(--ink)}
         <div class="jg-row" id="yl-rate-row"><label>지난 1년 출근율</label><div class="seg seg-sm" id="yl-rate" role="group" aria-label="출근율"><button data-rate="hi" aria-pressed="true">80% 이상</button><button data-rate="lo" aria-pressed="false">80% 미만</button></div></div>
         <div class="jg-row" id="yl-mon-row" hidden><label>개근한 달 수<small id="yl-mon-s">1개월 개근할 때마다 1일</small></label><span class="stp"><button data-yl="mon" data-d="-1" aria-label="한 달 빼기">−</button><output id="yl-mon">0</output><button data-yl="mon" data-d="1" aria-label="한 달 더하기">+</button></span></div>
       </div>
+      <div class="yl-chart" id="yl-chart" aria-hidden="true"></div>
       <div class="blk-verdict" id="yl-v" aria-live="polite"></div>
       <div class="map-tips">
         <p><b>쓰는 시기</b>학기 중 수업이나 방학 중 교육활동에 지장이 없는 기간에 씁니다.</p>
@@ -2433,6 +2564,12 @@ footer.foot .disc b{color:var(--ink)}
       </div>
     </div>
 
+
+    <div class="panel" id="sec-neatyear">
+      <div class="sec-h"><h2>1년을 한 줄로 보기</h2><span>방학 시기는 학교마다 달라요(예시)</span></div>
+      <div class="yr" id="yr-neat" role="img" aria-label="원어민 영어보조교사의 1년: 영어캠프는 여름·겨울방학 합산 15일 이내, 유급휴가는 방학 중 캠프 기간을 피해 쓰고 학기 중에는 학교장이 특별한 사정을 보고 승인합니다."></div>
+      <p class="hint">아래 계산기에 넣은 유급휴가·캠프 일수가 이 띠에 바로 반영됩니다.</p>
+    </div>
     <div class="panel" id="sec-neatcalc">
       <div class="sec-h"><h2>유급휴가 남은 날</h2></div>
       <p class="hint">계약 1회당 26일입니다. 쓰지 않은 휴가는 돈으로 보상하지 않으므로, 남은 일수를 보며 학교장과 원어민이 함께 정합니다.</p>
@@ -2457,6 +2594,7 @@ footer.foot .disc b{color:var(--ink)}
       <div class="sec-h"><h2>국외여행, 언제까지 신청하나요?</h2></div>
       <div class="field"><label for="nt-dep">출국일</label><input type="date" id="nt-dep"></div>
       <div class="blk-verdict" id="nt-due" aria-live="polite"></div>
+      <div class="dd" id="nt-dd" aria-hidden="true" hidden></div>
       <ol class="stf-steps">
         <li><b>국외휴가(여행)신청서 작성</b><small>안내 공문의 [서식2] · 휴가 기간, 유급·특별·무급휴가 일수, 목적지, 출국·입국일</small></li>
         <li><b>중심학교 학교장 승인</b><small>출국 최소 15일 전까지</small></li>
@@ -4034,7 +4172,7 @@ new MutationObserver(()=>requestAnimationFrame(atEnd)).observe(document.querySel
     const eb=!p&&sec.querySelector('.ph .eyebrow');
     if(eb){ eb.classList.add('has-share'); eb.innerHTML=`<span>${eb.innerHTML}</span>`+sb; return }
     const row=document.createElement('div'); row.className='ph-top';
-    row.innerHTML=(p?`<button class="crumb" data-go="${p[0]}"><span aria-hidden="true">‹</span> ${p[1]}</button>`:'<span></span>')+sb;
+    row.innerHTML=(p?`<button class="crumb" data-go="${p[0]}" aria-label="${p[1]} 화면으로 돌아가기"><span aria-hidden="true">‹</span>${p[1]}${p[1]==='도구'?'로':'으로'} 돌아가기</button>`:'<span></span>')+sb;
     sec.insertBefore(row,sec.firstElementChild) }) }
 /* ---------- 도구 화면 ---------- */
 function renderTools(){
@@ -4222,12 +4360,12 @@ function staffTab(k){ if(k!=='ycs'&&k!=='neat') return;
 $('#stf-tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(b) staffTab(b.dataset.st) });
 try{ const k=localStorage.getItem('bokmu.staff'); if(k) staffTab(k) }catch(e){}
 const yc={cap:20,used:0,now:0}, nc={lvUsed:0,lvNow:0,cpPast:0,cpMain:0,cpCoop:0};
-function renderYC(){ Object.keys(yc).forEach(k=>$('#yc-'+k).textContent=yc[k]);
+function renderYC(){ Object.keys(yc).forEach(k=>$('#yc-'+k).textContent=yc[k]); if(typeof renderYears==='function') setTimeout(renderYears);
   const use=yc.used+yc.now, left=yc.cap-use, V=$('#yc-verdict'), out=yc.cap<18||yc.cap>22;
   const note=out?` 계약서 일수 ${yc.cap}일은 기준(연 20일, 10% 범위 18~22일)을 벗어납니다. 계약서를 다시 확인하세요.`:'';
   if(left<0){ V.className='blk-verdict bad'; V.innerHTML=`<b>초과 ×</b><span>계약서 ${yc.cap}일보다 ${-left}일 많습니다. 근무지 외 연수는 계약서에 적힌 기간만큼만 쓸 수 있어, 넘는 날은 근무지 외 연수로 올릴 수 없습니다.${note}</span>` }
   else { V.className='blk-verdict '+(out?'warn':'ok'); V.innerHTML=`<b>${left}일 남음</b><span>계약서 ${yc.cap}일 중 ${use}일을 씁니다.${yc.now?' 이번에 올리기 전에 학교장 사전 허가를 받습니다.':''}${note}</span>` } }
-function renderNC(){ Object.keys(nc).forEach(k=>$('#nc-'+k).textContent=nc[k]);
+function renderNC(){ Object.keys(nc).forEach(k=>$('#nc-'+k).textContent=nc[k]); if(typeof renderYears==='function') setTimeout(renderYears);
   const lv=26-nc.lvUsed-nc.lvNow, L=$('#nc-lv');
   if(lv<0){ L.className='blk-verdict bad'; L.innerHTML=`<b>초과 ×</b><span>유급휴가 26일보다 ${-lv}일 많습니다. 넘는 날은 유급휴가로 쓸 수 없으니 특별휴가·무급휴가 해당 여부를 운영 매뉴얼로 확인합니다.</span>` }
   else { L.className='blk-verdict '+(lv<=3?'warn':'ok'); L.innerHTML=`<b>${lv}일 남음</b><span>26일 중 ${26-lv}일을 씁니다. 남은 휴가는 계약이 끝나도 돈으로 보상되지 않습니다.</span>` }
@@ -4236,7 +4374,7 @@ function renderNC(){ Object.keys(nc).forEach(k=>$('#nc-'+k).textContent=nc[k]);
   else { C.className='blk-verdict '+(cl===0?'warn':'ok'); C.innerHTML=`<b>${cp}일 / 15일</b><span>${cl?`이 계약 기간에 캠프를 ${cl}일 더 열 수 있습니다.`:'15일을 다 채웠습니다. 이 계약 기간에는 캠프를 더 열 수 없습니다.'}</span>` } }
 $('#v-staff').addEventListener('click',e=>{ const b=e.target.closest('[data-yc],[data-nc]'); if(!b) return;
   const o=b.dataset.yc?yc:nc, k=b.dataset.yc||b.dataset.nc; o[k]=Math.max(0,Math.min(60,o[k]+ +b.dataset.d)); b.dataset.yc?renderYC():renderNC() });
-function renderDue(){ const v=$('#nt-dep').value, D=$('#nt-due');
+function renderDue(){ setTimeout(()=>{ if(typeof renderDD==='function') renderDD() }); const v=$('#nt-dep').value, D=$('#nt-due');
   if(!v){ D.className='blk-verdict'; D.innerHTML='<span>출국일을 고르면 신청 기한(출국 15일 전)을 알려 드립니다.</span>'; return }
   const [y,m,d]=v.split('-').map(Number), dep=new Date(y,m-1,d), due=new Date(y,m-1,d-15), t=new Date(); t.setHours(0,0,0,0);
   const W='일월화수목금토', f=x=>`${x.getFullYear()!==t.getFullYear()?x.getFullYear()+'년 ':''}${x.getMonth()+1}월 ${x.getDate()}일(${W[x.getDay()]})`, left=Math.round((due-t)/864e5);
@@ -4269,7 +4407,7 @@ function renderYK(){ const c=$$('#yk-chk [data-yk]'), n=c.filter(x=>x.checked).l
   else { v.className='blk-verdict bad'; v.innerHTML=`<b>허가 어려움</b><span>${c.length-n}가지가 빠졌습니다. 근무지 외 연수가 아니라 정상 근무나 연가로 처리합니다.</span>` } }
 $('#yk-chk').addEventListener('change',renderYK); renderYK();
 const yl={yrs:1,mon:0,rate:'hi'};
-function renderYL(){ $('#yl-yrs').textContent=yl.yrs===0?'1년 미만':yl.yrs+'년'; $('#yl-mon').textContent=yl.mon;
+function renderYL(){ setTimeout(()=>{ if(typeof renderYLChart==='function'){ renderYLChart(); renderYears() } }); $('#yl-yrs').textContent=yl.yrs===0?'1년 미만':yl.yrs+'년'; $('#yl-mon').textContent=yl.mon;
   const first=yl.yrs===0, monthly=first||yl.rate==='lo', V=$('#yl-v'); if(first&&yl.mon>11){ yl.mon=11; $('#yl-mon').textContent=11 }
   $('#yl-rate-row').hidden=first; $('#yl-mon-row').hidden=!monthly;
   $('#yl-mon-s').textContent=first?'1개월 개근할 때마다 1일 · 첫해는 최대 11일':'1개월 개근할 때마다 1일';
@@ -4281,6 +4419,74 @@ function renderYL(){ $('#yl-yrs').textContent=yl.yrs===0?'1년 미만':yl.yrs+'�
 $('#sec-ycsleave').addEventListener('click',e=>{ const b=e.target.closest('[data-yl]'); if(b){ const k=b.dataset.yl; yl[k]=Math.max(0,Math.min(k==='yrs'?30:12,yl[k]+ +b.dataset.d)); renderYL(); return }
   const r=e.target.closest('[data-rate]'); if(r){ yl.rate=r.dataset.rate; renderYL() } });
 renderYL();
+
+/* ── 도식: 1년 띠 ── */
+const YR_M=[3,4,5,6,7,8,9,10,11,12,1,2], YR_VAC={7:'half',8:'full',12:'half',1:'full',2:'full'};
+function yrRow(label,sub,fn,meter){ return `<div class="yr-row"><span class="yr-k">${label}${sub?`<small>${sub}</small>`:''}${meter||''}</span>${YR_M.map(m=>`<i class="yr-c ${fn(m,YR_VAC[m])}"></i>`).join('')}</div>` }
+function yrMeter(used,cap){ const p=cap?Math.min(100,used/cap*100):0; return `<span class="yr-meter${used>cap?' bad':''}"><i style="width:${p}%"></i></span>` }
+function renderYears(){
+  const head=`<div class="yr-row"><span></span>${YR_M.map(m=>`<span class="yr-m${YR_VAC[m]?' v':''}">${m}${m===3?'월':''}</span>`).join('')}</div>`;
+  const cal=yrRow('학기·방학','',(m,v)=>v==='full'?'vac':v==='half'?'half':'sem');
+  if($('#yr-ycs')){
+    const use=yc.used+yc.now, left=yc.cap-use;
+    const raw=yl.yrs>=3?Math.floor((yl.yrs-1)/2):0, lv=(yl.yrs===0||yl.rate==='lo')?Math.min(yl.yrs===0?11:12,yl.mon):15+Math.min(10,raw);
+    $('#yr-ycs').innerHTML=head+cal
+      +yrRow('근무지 외 연수',`${use}/${yc.cap}일${left<0?' · 초과':''}`,(m,v)=>v==='full'?'ok':v==='half'?'okh':'no',yrMeter(use,yc.cap))
+      +yrRow('연가',`${lv}일`,(m,v)=>v==='full'?'lv2':v==='half'?'lv2h':'lv')
+      +`<div class="yr-legend"><span><i class="vac"></i>방학</span><span><i class="ok"></i>근무지 외 연수 가능</span><span><i class="no"></i>학기 중 연수 불가</span><span><i class="lv2"></i>연가 쓰기 좋은 때</span><span><i class="lv"></i>지장 없으면 가능</span></div>`;
+  }
+  if($('#yr-neat')){
+    const cp=nc.cpPast+nc.cpMain+nc.cpCoop, lvU=nc.lvUsed+nc.lvNow;
+    $('#yr-neat').innerHTML=head+cal
+      +yrRow('영어캠프',`${cp}/15일${cp>15?' · 초과':''}`,(m,v)=>v==='full'?'camp':v==='half'?'camph':'',yrMeter(cp,15))
+      +yrRow('유급휴가',`${lvU}/26일${lvU>26?' · 초과':''}`,(m,v)=>v==='full'?'lv2':v==='half'?'lv2h':'cond',yrMeter(lvU,26))
+      +`<div class="yr-legend"><span><i class="vac"></i>방학</span><span><i class="camp"></i>캠프 열 수 있는 때</span><span><i class="lv2"></i>휴가 쓰는 때(캠프 날짜 빼고)</span><span><i class="cond"></i>학기 중: 학교장이 특별한 사정 보고 승인</span></div>`
+      +`<p class="yr-warn">같은 날 캠프와 휴가를 겹쳐 잡을 수 없어요. 캠프 날짜를 먼저 정합니다.</p>`;
+  }
+}
+/* ── 도식: 연가 계단 ── */
+function renderYLChart(){
+  const B=$('#yl-chart'); if(!B) return;
+  const N=22, W=330, H=150, L=26, R=6, T=16, Bm=28, bw=(W-L-R)/N, y=v=>T+(H-T-Bm)*(1-v/25);
+  const val=k=>k===0?11:15+Math.min(10,k>=3?Math.floor((k-1)/2):0);
+  const cur=Math.min(21,yl.yrs), monthly=yl.yrs===0||yl.rate==='lo';
+  let g='';
+  [11,15,20,25].forEach(v=>{ g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="t" x="${L-4}" y="${y(v)+3}" text-anchor="end">${v}</text>` });
+  for(let k=0;k<N;k++){ const v=val(k), x=L+k*bw+1.5, on=k===cur;
+    g+=`<rect class="bar${k===0?' first':''}${on?' on':''}" x="${x}" y="${y(v)}" width="${bw-3}" height="${H-Bm-y(v)}" rx="1.5"/>`;
+    if([0,1,3,5,7,9,11,13,15,17,19,21].includes(k)) g+=`<text class="t" x="${x+(bw-3)/2}" y="${H-Bm+13}" text-anchor="middle">${k===0?'<1':k===21?'21+':k}</text>`;
+    if(on){ const shown=monthly?(k===0?Math.min(11,yl.mon):Math.min(12,yl.mon)):v;
+      g+=`<text class="v" x="${Math.min(W-R-12,Math.max(L+12,x+(bw-3)/2))}" y="${y(Math.max(v,shown))-5}" text-anchor="middle">${shown}일</text>` } }
+  g+=`<line class="ax" x1="${L}" x2="${W-R}" y1="${H-Bm}" y2="${H-Bm}"/>`;
+  g+=`<text class="cap" x="${L}" y="${H-3}">계속 근무한 햇수(년) · 1년 미만은 개근한 달만큼, 최대 11일</text>`;
+  B.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="presentation">${g}</svg>`;
+}
+/* ── 도식: 국외여행 D-day ── */
+function renderDD(){
+  const box=$('#nt-dd'), v=$('#nt-dep').value; if(!box) return;
+  if(!v){ box.hidden=true; return }
+  const [Y,M,D]=v.split('-').map(Number), dep=new Date(Y,M-1,D), due=new Date(Y,M-1,D-15), t=new Date(); t.setHours(0,0,0,0);
+  if(dep<t){ box.hidden=true; return } box.hidden=false;
+  const day=864e5, start=new Date(Math.min(t,due)-2*day), end=new Date(+dep+day), span=end-start, P=d=>((d-start)/span*100);
+  const md=d=>`${d.getMonth()+1}/${d.getDate()}`, late=t>due, edge=p=>p<12?' edge-l':p>88?' edge-r':'';
+  const pt=P(t), pdue=P(due), pdep=P(dep);
+  box.innerHTML=`<div class="dd-ax">
+    ${late?`<i class="dd-z late" style="left:${pdue}%;width:${pt-pdue}%"></i>`:`<i class="dd-z prep" style="left:${pt}%;width:${pdue-pt}%"></i>`}
+    <i class="dd-z wait" style="left:${Math.max(pdue,pt)}%;width:${pdep-Math.max(pdue,pt)}%"></i>
+    <i class="dd-now" style="left:${pt}%"></i><span class="dd-l up${edge(pt)}" style="left:${pt}%"><b>오늘</b>${md(t)}</span>
+    <i class="dd-p due${late?' late':''}" style="left:${pdue}%"></i><span class="dd-l dn${edge(pdue)}" style="left:${pdue}%"><b>신청 기한</b>${md(due)} · D-15</span>
+    <i class="dd-p dep" style="left:${pdep}%"></i><span class="dd-l ${Math.abs(pdep-pt)<18?'dn':'up'}${edge(pdep)}" style="left:${pdep}%"><b>출국</b>${md(dep)}</span>
+  </div>
+  <div class="dd-steps${late?' late':''}">${late?'<span>기한 지남</span>':`<span>D-15까지</span>`}<span>① 신청서</span><span>② 학교장 승인</span><span>③ 나이스</span><span>④ 공문 제출</span></div>`;
+}
+/* ── 도식: 수학여행 밤 띠 ↔ 버튼 ── */
+(function(){ const tl=$('#nt-tl'); if(!tl) return;
+  const K={w:'w',d:'d',b:'d',r:'r',e:'r'};
+  tl.querySelectorAll('.nt-bar i').forEach(i=>{ const c=[...i.classList].find(x=>K[x]); if(c) i.dataset.k=K[c] });
+  tl.addEventListener('click',e=>{ const i=e.target.closest('.nt-bar i[data-k]'); if(!i) return; const b=document.querySelector(`#nt-seg [data-nt="${i.dataset.k}"]`); if(b){ b.click(); $('#nt-res').scrollIntoView({behavior:'smooth',block:'nearest'}) } });
+  $('#nt-seg').addEventListener('click',e=>{ const b=e.target.closest('[data-nt]'); if(b) tl.dataset.hl=b.dataset.nt });
+})();
+renderYears(); renderYLChart(); renderDD();
 
 
 /* ---------- 시작 ---------- */
